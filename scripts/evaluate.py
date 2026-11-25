@@ -38,6 +38,7 @@ def aspect_metrics(gold_rows):
     因此主指标按特性是否出现来算；位置只用于额外的一致性统计。
     """
     tp = fp = fn = 0
+    dim_tp = dim_fp = dim_fn = 0
     loc_ok = loc_n = 0
     pol_ok = pol_n = 0
     polb_ok = polb_n = 0
@@ -51,6 +52,12 @@ def aspect_metrics(gold_rows):
 
         gold_codes = {g["feature_code"] for g in gold}
         pred_codes = {p["feature_code"] for p in pred}
+        # 维度级口径：QI 只用维度分，特性码认错但维度认对不该罚
+        gold_dims = {FEATURE2DIM.get(c) for c in gold_codes}
+        pred_dims = {FEATURE2DIM.get(c) for c in pred_codes}
+        dim_tp += len(gold_dims & pred_dims)
+        dim_fp += len(pred_dims - gold_dims)
+        dim_fn += len(gold_dims - pred_dims)
 
         for code in gold_codes & pred_codes:
             tp += 1
@@ -84,6 +91,7 @@ def aspect_metrics(gold_rows):
         return p, r, 2 * p * r / max(1e-9, p + r)
 
     precision, recall, f1 = prf(tp, fp, fn)
+    dp, dr, df1 = prf(dim_tp, dim_fp, dim_fn)
     dims = {}
     for code, v in per_dim.items():
         p, r, s = prf(v["tp"], v["fp"], v["fn"])
@@ -106,6 +114,11 @@ def aspect_metrics(gold_rows):
         "aspect_sentiment_accuracy_binary": round(polb_ok / max(1, polb_n), 4),
         "aspect_sentiment_binary_n": polb_n,
         "by_dimension": dict(sorted(dims.items(), key=lambda kv: -(kv[1]["tp"] + kv[1]["fn"]))),
+        "dimension_level": {
+            "precision": round(dp, 4), "recall": round(dr, 4), "f1": round(df1, 4),
+            "tp": dim_tp, "fp": dim_fp, "fn": dim_fn,
+            "note": "按 6 个维度是否出现计算，与 QI 的计算粒度一致",
+        },
         "by_feature": dict(sorted(features.items(), key=lambda kv: -(kv[1]["tp"] + kv[1]["fn"]))),
     }
 

@@ -116,8 +116,322 @@
     }
   },
   "aspect": {
-    "status": "not_evaluated",
-    "reason": "需要 300 条独立人工方面标注"
+    "n": 300,
+    "precision": 0.7209,
+    "recall": 0.4537,
+    "f1": 0.5569,
+    "tp": 186,
+    "fp": 72,
+    "fn": 224,
+    "localization_accuracy": 0.9624,
+    "aspect_sentiment_accuracy": 0.6075,
+    "aspect_sentiment_accuracy_binary": 0.6024,
+    "aspect_sentiment_binary_n": 166,
+    "by_dimension": {
+      "quality": {
+        "name": "商品质量",
+        "precision": 0.81,
+        "recall": 0.36,
+        "f1": 0.4985,
+        "tp": 81,
+        "fp": 19,
+        "fn": 144
+      },
+      "value": {
+        "name": "性价比",
+        "precision": 0.6038,
+        "recall": 0.6154,
+        "f1": 0.6095,
+        "tp": 32,
+        "fp": 21,
+        "fn": 20
+      },
+      "appearance": {
+        "name": "外观设计",
+        "precision": 0.6667,
+        "recall": 0.4,
+        "f1": 0.5,
+        "tp": 20,
+        "fp": 10,
+        "fn": 30
+      },
+      "package": {
+        "name": "包装完好",
+        "precision": 0.7742,
+        "recall": 0.5714,
+        "f1": 0.6575,
+        "tp": 24,
+        "fp": 7,
+        "fn": 18
+      },
+      "logistics": {
+        "name": "物流配送",
+        "precision": 0.6571,
+        "recall": 0.697,
+        "f1": 0.6765,
+        "tp": 23,
+        "fp": 12,
+        "fn": 10
+      },
+      "service": {
+        "name": "客服服务",
+        "precision": 0.6667,
+        "recall": 0.75,
+        "f1": 0.7059,
+        "tp": 6,
+        "fp": 3,
+        "fn": 2
+      }
+    },
+    "dimension_level": {
+      "precision": 0.8584,
+      "recall": 0.5389,
+      "f1": 0.6621,
+      "tp": 194,
+      "fp": 32,
+      "fn": 166,
+      "note": "按 6 个维度是否出现计算，与 QI 的计算粒度一致"
+    },
+    "by_feature": {
+      "content": {
+        "dimension": "quality",
+        "precision": 0.8889,
+        "recall": 0.3902,
+        "f1": 0.5424,
+        "tp": 48,
+        "fp": 6,
+        "fn": 75
+      },
+      "performance": {
+        "dimension": "quality",
+        "precision": 0.7143,
+        "recall": 0.1064,
+        "f1": 0.1852,
+        "tp": 5,
+        "fp": 2,
+        "fn": 42
+      },
+      "durability": {
+        "dimension": "quality",
+        "precision": 0.8182,
+        "recall": 0.7714,
+        "f1": 0.7941,
+        "tp": 27,
+        "fp": 6,
+        "fn": 8
+      },
+      "price": {
+        "dimension": "value",
+        "precision": 0.6765,
+        "recall": 0.7667,
+        "f1": 0.7188,
+        "tp": 23,
+        "fp": 11,
+        "fn": 7
+      },
+      "delivery": {
+        "dimension": "logistics",
+        "precision": 0.7826,
+        "recall": 0.6667,
+        "f1": 0.72,
+        "tp": 18,
+        "fp": 5,
+        "fn": 9
+      },
+      "packing": {
+        "dimension": "package",
+        "precision": 0.8519,
+        "recall": 1.0,
+        "f1": 0.92,
+        "tp": 23,
+        "fp": 4,
+        "fn": 0
+      },
+      "size": {
+        "dimension": "appearance",
+        "precision": 0.5714,
+        "recall": 0.4211,
+        "f1": 0.4848,
+        "tp": 8,
+        "fp": 6,
+        "fn": 11
+      },
+      "material": {
+        "dimension": "quality",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 4,
+        "fn": 19
+      },
+      "design": {
+        "dimension": "appearance",
+        "precision": 0.75,
+        "recall": 0.3529,
+        "f1": 0.48,
+        "tp": 6,
+        "fp": 2,
+        "fn": 11
+      },
+      "worth": {
+        "dimension": "value",
+        "precision": 0.75,
+        "recall": 0.2,
+        "f1": 0.3158,
+        "tp": 3,
+        "fp": 1,
+        "fn": 12
+      },
+      "damage": {
+        "dimension": "package",
+        "precision": 1.0,
+        "recall": 0.1111,
+        "f1": 0.2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 8
+      },
+      "image_fit": {
+        "dimension": "appearance",
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857,
+        "tp": 1,
+        "fp": 0,
+        "fn": 5
+      },
+      "courier": {
+        "dimension": "logistics",
+        "precision": 0.3636,
+        "recall": 0.8,
+        "f1": 0.5,
+        "tp": 4,
+        "fp": 7,
+        "fn": 1
+      },
+      "color": {
+        "dimension": "appearance",
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "tp": 4,
+        "fp": 2,
+        "fn": 0
+      },
+      "detail": {
+        "dimension": "appearance",
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3
+      },
+      "support": {
+        "dimension": "service",
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0
+      },
+      "refund": {
+        "dimension": "service",
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "tp": 2,
+        "fp": 2,
+        "fn": 2
+      },
+      "completeness": {
+        "dimension": "package",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4
+      },
+      "unboxing": {
+        "dimension": "package",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 4
+      },
+      "overpriced": {
+        "dimension": "value",
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0
+      },
+      "promotion": {
+        "dimension": "value",
+        "precision": 0.4,
+        "recall": 0.6667,
+        "f1": 0.5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 1
+      },
+      "gift_pack": {
+        "dimension": "package",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 2
+      },
+      "bundle": {
+        "dimension": "value",
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857,
+        "tp": 1,
+        "fp": 5,
+        "fn": 0
+      },
+      "transport_damage": {
+        "dimension": "logistics",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "battery": {
+        "dimension": "quality",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "connection": {
+        "dimension": "quality",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      }
+    }
   },
-  "generated_at": "2026-11-17T13:49:10.567130+00:00"
+  "generated_at": "2026-11-25T11:18:24.574746+00:00",
+  "aspect_sentiment": {
+    "accuracy": 0.6075,
+    "n": 186
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "dict_version": "2026-11-v2",
+  "n_reviews": 300,
+  "n_aspects": 410,
+  "rows_with_aspects": 247,
+  "rows_blank": 53,
+  "double_labeled_rows": 50,
+  "overlap_rows_compared": 33,
+  "kappa": 0.757,
+  "po": 0.971,
+  "pe": 0.879,
+  "cells": 1023,
+  "polarity_agreement": 0.961,
+  "annotators": "甲 1-175（v2 重标）, 乙 176-300",
+  "lexical_evidence_aspects": 183,
+  "lexical_evidence_ratio": 0.446,
+  "reachable_recall": 0.995,
+  "recall_ceiling": 0.446
+}
