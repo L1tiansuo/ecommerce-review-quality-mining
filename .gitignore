@@ -25,3 +25,6 @@ release/*.jar.bak
 
 # 本地配置
 .env
+
+dist/
+
