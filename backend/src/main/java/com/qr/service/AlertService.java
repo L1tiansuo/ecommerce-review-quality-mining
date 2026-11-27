@@ -10,7 +10,7 @@ import com.qr.repository.Store;import org.springframework.stereotype.Service;imp
   return value>num(t.get("red"))?3:value>num(t.get("orange"))?2:value>num(t.get("yellow"))?1:0;
  }
  public synchronized int scan(){
-  Map<String,Map<String,Object>>rules=new HashMap<>();for(var r:s.list("SELECT * FROM rule_config"))rules.put(r.get("code").toString(),r);int created=0;
+  Map<String,Map<String,Object>>rules=new HashMap<>();for(var r:s.list("SELECT * FROM rule_config"))rules.put(r.get("code").toString(),r);int created=0;s.db.update("DELETE FROM alert");
   for(var index:s.list(q.latestFull())){
    long pid=((Number)index.get("product_id")).longValue();LocalDate end=LocalDate.parse(index.get("period_end").toString());List<Map<String,Object>>dims=s.parse(index.get("dim_scores"));
    Map<String,Double> metrics=new LinkedHashMap<>();metrics.put("R1",num(index.get("qi")));metrics.put("R2",dims.stream().mapToDouble(d->num(d.get("score"))).min().orElse(.55));
