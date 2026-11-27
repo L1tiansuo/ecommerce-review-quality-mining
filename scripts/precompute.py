@@ -44,3 +44,33 @@ with (seed/'indices.jsonl').open('w',encoding='utf-8') as out:
         print('computed month',start.date(),flush=True)
 (seed/'aspect_dict.json').write_text(json.dumps(DEFAULT,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print(f'Completed in {time.perf_counter()-started:.1f}s',flush=True)
+
+def write_category_dim_sql():
+    """把品类六维均值导出成 SQL，供 MySQL 首次初始化时自动导入。"""
+    import collections
+    SEED = ROOT / 'data/seed'
+    prod = {r['id']: int(r['category_id']) for r in
+            __import__('csv').DictReader(open(SEED / 'products.csv', encoding='utf-8-sig'))}
+    last = {}
+    for line in open(SEED / 'indices.jsonl', encoding='utf-8'):
+        q = __import__('json').loads(line)
+        pid = str(q['product_id'])
+        if pid not in last or q['period_start'] >= last[pid]['period_start']:
+            last[pid] = q
+    agg = collections.defaultdict(lambda: collections.defaultdict(list))
+    for pid, q in last.items():
+        cid = prod.get(pid)
+        if cid is None:
+            continue
+        for d in q['dims']:
+            agg[cid][d['code']].append(d['score'])
+    out = ['CREATE TABLE IF NOT EXISTS category_dim_avg(category_id BIGINT NOT NULL, code VARCHAR(24) NOT NULL,'
+           ' avg_score DOUBLE NOT NULL, n INT NOT NULL, PRIMARY KEY(category_id, code));']
+    vals = []
+    for cid, m in sorted(agg.items()):
+        for code, vs in m.items():
+            vals.append('(%d,%r,%.4f,%d)' % (cid, code, sum(vs) / len(vs), len(vs)))
+    for i in range(0, len(vals), 200):
+        out.append('INSERT INTO category_dim_avg VALUES ' + ','.join(vals[i:i + 200]) + ';')
+    (SEED / 'category_dim_avg.sql').write_text('\n'.join(out) + '\n', encoding='utf-8')
+    return len(vals)
