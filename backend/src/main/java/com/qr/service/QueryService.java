@@ -54,6 +54,8 @@ import com.qr.repository.Store;import org.springframework.stereotype.Service;imp
   var ps=s.one("SELECT COUNT(*) total,COALESCE(SUM(CASE WHEN q.qi<=? THEN 1 ELSE 0 END),0) below,COALESCE(AVG(q.qi),0) avg_qi FROM ("+latest()+") q JOIN product p ON p.id=q.product_id WHERE p.category_id=?",qi,p.get("category_id"));
   if(ps!=null){peers=((Number)ps.getOrDefault("total",0)).longValue();long below=((Number)ps.getOrDefault("below",0)).longValue();pct=peers>0?Math.round(100.0*below/peers):0;catAvg=((Number)ps.getOrDefault("avg_qi",0)).doubleValue();}
   Map<String,Object> catDims=new LinkedHashMap<>();
+  try{for(var r:s.list("SELECT code,avg_score FROM category_dim_avg WHERE category_id=?",p.get("category_id")))catDims.put(String.valueOf(r.get("code")),Math.round(((Number)r.get("avg_score")).doubleValue()*1000)/1000.0);}catch(Exception ignore){}
+
   double delta=0,prev=0;
   if(qs.size()>1){prev=((Number)qs.get(1).get("qi")).doubleValue();delta=Math.round((qi-prev)*100)/100.0;}
   Map<String,Object> m=new LinkedHashMap<>();
