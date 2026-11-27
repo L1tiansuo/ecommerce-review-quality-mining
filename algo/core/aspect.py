@@ -4,10 +4,10 @@ v3：词表 + 弱监督分类器融合。模型（algo/models/aspect_clf.joblib�
 隐含表达，词表命中的特性优先保留其词面位置与强度；模型新增的特性用整句情感定极性。
 模型缺失时自动退化为纯词表，不影响服务启动。
 """
-import json,re
+import json,math,re
 from pathlib import Path
 import ahocorasick
-from .sentiment import local_score
+from .sentiment import local_score, raw_score
 DICT_PATH=Path(__file__).resolve().parents[1]/'data/aspect_dict.json'
 DEFAULT=json.loads(DICT_PATH.read_text(encoding='utf-8'))
 CODE2DIM={f['code']:d['code'] for d in DEFAULT['dimensions'] for f in d['features']}
@@ -39,6 +39,9 @@ def _model():
 def extract(text,dictionary=None,use_model=True):
     dictionary=dictionary or DEFAULT
     ac=_automaton(dictionary);hits={}
+    # 整条评论的情感先验：让同一条评论里的各方面强度随全句语气连续变化，
+    # 而不是所有方面都取同一个量化值。
+    whole=raw_score(text)
     for end,(word,feature,dim) in ac.iter(text):
         start=end-len(word)+1
         # 窗口不跨越标点，降低相邻方面的情感串扰。
@@ -46,7 +49,11 @@ def extract(text,dictionary=None,use_model=True):
         rights=[i for p in '，。！？；,!?;' if (i:=text.find(p,end+1))>=0]
         right=min(rights) if rights else len(text)
         window=text[max(left,start-12):min(right,end+13)]
-        strength=local_score(window)
+        # 极性由窗口决定（窗口里有褒贬词时以它为准），幅度由窗口与全句融合，
+        # 这样同一句里不同方面的强度连续变化，且不会被全句语气翻转极性。
+        w=raw_score(window)
+        sign=(w if w else whole)
+        strength=math.copysign(1.,sign)*math.tanh(abs(.65*w+.35*whole)) if sign else 0.
         key=(left,feature)
         item={'word':word,'feature_code':feature,'dimension':dim,'polarity':1 if strength>.2 else -1 if strength<-.2 else 0,'strength':strength,'start':start,'end':end+1,'source':'dict'}
         if key not in hits or abs(strength)>abs(hits[key]['strength']):hits[key]=item

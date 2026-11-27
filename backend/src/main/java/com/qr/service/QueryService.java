@@ -40,7 +40,25 @@ import com.qr.repository.Store;import org.springframework.stereotype.Service;imp
   var dist=s.list("SELECT a.sentiment,COUNT(*) n FROM review r JOIN review_analysis a ON r.id=a.review_id WHERE r.product_id=? GROUP BY a.sentiment",id);
   var comments=reviews(id,"","","",1);
   Map<String,Long> keywords=new TreeMap<>();for(var r:s.list("SELECT a.aspects_json FROM review r JOIN review_analysis a ON r.id=a.review_id WHERE r.product_id=? AND a.sentiment=-1",id)){List<Map<String,Object>> aspects=s.parse(r.get("aspects_json"));for(var x:aspects)keywords.merge(x.get("word").toString(),1L,Long::sum);}
-  return Map.of("product",p,"indices",qs,"distribution",dist,"comments",comments,"keywords",keywords,"summary",qs.isEmpty()?"暂无分析结果，请到评论挖掘创建任务。":"质量指数依据六维方面情感加权计算；低样本量结果仅供参考。点击维度可查看评论证据。");
+  var ex=extras(p,qs);
+  Map<String,Object> out=new LinkedHashMap<>();
+  out.put("product",p);out.put("indices",qs);out.put("distribution",dist);out.put("comments",comments);out.put("keywords",keywords);
+  out.putAll(ex);
+  out.put("summary",qs.isEmpty()?"暂无分析结果，请到评论挖掘创建任务。":"质量指数依据六维方面情感加权计算；低样本量结果仅供参考。点击维度可查看评论证据。");
+  return out;
+ }
+ /** 分位、同类均值与环比：让 62 分这种绝对值有参照系。 */
+ private Map<String,Object> extras(Map<String,Object> p,List<Map<String,Object>> qs){
+  double qi=qs.isEmpty()?0:((Number)qs.get(0).get("qi")).doubleValue();
+  long peers=0,pct=0;double catAvg=0;
+  var ps=s.one("SELECT COUNT(*) total,COALESCE(SUM(CASE WHEN q.qi<=? THEN 1 ELSE 0 END),0) below,COALESCE(AVG(q.qi),0) avg_qi FROM ("+latest()+") q JOIN product p ON p.id=q.product_id WHERE p.category_id=?",qi,p.get("category_id"));
+  if(ps!=null){peers=((Number)ps.getOrDefault("total",0)).longValue();long below=((Number)ps.getOrDefault("below",0)).longValue();pct=peers>0?Math.round(100.0*below/peers):0;catAvg=((Number)ps.getOrDefault("avg_qi",0)).doubleValue();}
+  Map<String,Object> catDims=new LinkedHashMap<>();
+  double delta=0,prev=0;
+  if(qs.size()>1){prev=((Number)qs.get(1).get("qi")).doubleValue();delta=Math.round((qi-prev)*100)/100.0;}
+  Map<String,Object> m=new LinkedHashMap<>();
+  m.put("percentile",pct);m.put("peers",peers);m.put("category_avg_qi",Math.round(catAvg*100)/100.0);
+  m.put("category_dims",catDims);m.put("delta",delta);m.put("prev_qi",prev);return m;
  }
  public Map<String,Object> reviews(long pid,String dimension,String sentiment,String fake,int page){
   String where=" WHERE 1=1";List<Object>a=new ArrayList<>();if(pid>0){where+=" AND r.product_id=?";a.add(pid);}if(!sentiment.isBlank()){where+=" AND a.sentiment=?";a.add(Integer.parseInt(sentiment));}if(!dimension.isBlank()){if(!Set.of("quality","appearance","logistics","service","value","package").contains(dimension))throw new IllegalArgumentException("未知维度");where+=" AND a.aspects_json LIKE ?";a.add("%\"dimension\":\""+dimension+"\"%");}if(fake.equals("1"))where+=" AND a.fake_prob>=0.3";if(fake.equals("0"))where+=" AND a.fake_prob<0.3";

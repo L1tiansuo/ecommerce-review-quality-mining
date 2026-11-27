@@ -1,0 +1,11 @@
+{
+  "model": "D:\\Learning\\Program\\quality-review\\.cache\\bert-base-chinese",
+  "epochs": 4,
+  "folds": 5,
+  "best_threshold": 0.5,
+  "wordlist": {
+    "P": 0.721,
+    "R": 0.454,
+    "F1": 0.557
+  }
+}

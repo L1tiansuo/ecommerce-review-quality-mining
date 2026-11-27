@@ -22,7 +22,10 @@ def calculate(reviews,period_end,params=None,priors=None):
             w=math.exp(-math.log(2)*days/half)*(1-float(r.get('fake_prob',0)))
             num+=w*sum(strengths)/len(strengths);den+=w;n+=1
         s=((num/den if den else 0)+1)/2
-        score=(n*s+m*float(priors.get(code,.55)))/(n+m)
-        result.append({'code':code,'name':d['name'],'score':round(score,8),'n':n,'contribution':round(100*weights[code]*score,6)})
+        # 自适应先验强度：证据越多，先验权重越低（m 随 n 衰减，下限 3、上限 m0）。
+        # 样本稀少的维度仍受保护，样本充足的维度让真实差异显现。
+        m_eff=max(3.,min(m,m*50./(50.+n)))
+        score=(n*s+m_eff*float(priors.get(code,.55)))/(n+m_eff)
+        result.append({'code':code,'name':d['name'],'score':round(score,8),'n':n,'m':round(m_eff,2),'contribution':round(100*weights[code]*score,6)})
     qi=round(sum(x['contribution'] for x in result),2)
     return {'qi':qi,'grade':5 if qi>=85 else 4 if qi>=75 else 3 if qi>=65 else 2 if qi>=55 else 1,'sample_size':len(reviews),'dims':result,'reference':len(reviews)<30}
