@@ -20,7 +20,8 @@ import com.qr.repository.Store;import org.springframework.stereotype.Service;imp
   String where=category.isBlank()?"":" WHERE p.category_id=?";Object[] args=category.isBlank()?new Object[]{}:new Object[]{category};
   var stats=s.one("SELECT COUNT(*) products,COALESCE(AVG(q.qi),0) average_qi FROM product p LEFT JOIN ("+latest()+") q ON q.product_id=p.id"+where,args);
   stats.putAll(counts());
-  var trend=s.list("SELECT q.period_start,AVG(q.qi) qi,COUNT(*) products FROM quality_index q JOIN product p ON p.id=q.product_id"+where+" GROUP BY q.period_start ORDER BY q.period_start",args);
+   stats.putAll(compare(where,args));
+   var trend=trendStats(where,args);
   var rank=s.list("SELECT c.name,AVG(q.qi) qi,COUNT(*) products FROM ("+latest()+") q JOIN product p ON p.id=q.product_id JOIN category c ON c.id=p.category_id"+where+" GROUP BY c.name ORDER BY qi ASC LIMIT 8",args);
   var out=Map.of("stats",stats,"trend",trend,"ranking",rank,"alerts",s.list("SELECT a.*,p.name product_name FROM alert a JOIN product p ON p.id=a.product_id ORDER BY a.created_at DESC LIMIT 8"),"disclosure","文本来自 yf_amazon；时间归一化至 2026-11-09；供应商为合成数据；S-01～05 为模拟剧本","period","按月预计算，图表展示月度趋势");
   cache.put(category,new Object[]{System.currentTimeMillis(),out});
@@ -34,6 +35,31 @@ import com.qr.repository.Store;import org.springframework.stereotype.Service;imp
    var c=s.one("SELECT (SELECT COUNT(*) FROM review) reviews,(SELECT COUNT(*) FROM alert WHERE status=0) pending,(SELECT COUNT(*) FROM alert WHERE created_at>=?) weekly_alerts,(SELECT COUNT(*) FROM alert WHERE status=0 AND created_at<?) overdue",java.sql.Timestamp.valueOf(java.time.LocalDateTime.now().minusDays(7)),java.sql.Timestamp.valueOf(java.time.LocalDateTime.now().minusDays(3)));
    countsCache=c;countsAt=now;return c;
   }
+  private Map<String,Object> compare(String where,Object[] args){
+   var rows=s.list("SELECT q.period_start,AVG(q.qi) qi FROM quality_index q JOIN product p ON p.id=q.product_id"+where+" GROUP BY q.period_start ORDER BY q.period_start DESC LIMIT 2",args);
+   double cur=rows.size()>0?((Number)rows.get(0).get("qi")).doubleValue():0;
+   double prev=rows.size()>1?((Number)rows.get(1).get("qi")).doubleValue():cur;
+   var m=new java.util.LinkedHashMap<String,Object>();
+   m.put("qi_this",Math.round(cur*100)/100.0);m.put("qi_prev",Math.round(prev*100)/100.0);m.put("qi_delta",Math.round((cur-prev)*100)/100.0);
+   var al=s.one("SELECT (SELECT COUNT(*) FROM alert WHERE created_at>=?) cur,(SELECT COUNT(*) FROM alert WHERE created_at>=? AND created_at<?) prev",java.sql.Timestamp.valueOf(java.time.LocalDateTime.now().minusDays(7)),java.sql.Timestamp.valueOf(java.time.LocalDateTime.now().minusDays(14)),java.sql.Timestamp.valueOf(java.time.LocalDateTime.now().minusDays(7)));
+   m.put("alerts_delta",((Number)al.get("cur")).longValue()-((Number)al.get("prev")).longValue());
+   return m;
+  }
+  private java.util.List<Map<String,Object>> trendStats(String where,Object[] args){
+   var rows=s.list("SELECT q.period_start,q.qi FROM quality_index q JOIN product p ON p.id=q.product_id"+where+" ORDER BY q.period_start",args);
+   var by=new java.util.TreeMap<String,java.util.List<Double>>();
+   for(var r:rows){String k=String.valueOf(r.get("period_start"));by.computeIfAbsent(k,x->new java.util.ArrayList<>()).add(((Number)r.get("qi")).doubleValue());}
+   var out=new java.util.ArrayList<Map<String,Object>>();
+   for(var e:by.entrySet()){
+    var v=e.getValue();java.util.Collections.sort(v);int n=v.size();double sum=0;for(double d:v)sum+=d;
+    var m=new java.util.LinkedHashMap<String,Object>();
+    m.put("period_start",e.getKey());m.put("products",n);m.put("qi",Math.round(sum/n*100)/100.0);
+    m.put("p10",Math.round(pct(v,0.10)*100)/100.0);m.put("p50",Math.round(pct(v,0.50)*100)/100.0);m.put("p90",Math.round(pct(v,0.90)*100)/100.0);
+    out.add(m);
+   }
+   return out;
+  }
+  private static double pct(java.util.List<Double> v,double p){int n=v.size();if(n==0)return 0;int i=(int)Math.round(p*(n-1));return v.get(Math.max(0,Math.min(n-1,i)));}
  public Map<String,Object> profile(long id){
   var p=s.one("SELECT p.*,c.name category_name,su.name supplier_name FROM product p JOIN category c ON c.id=p.category_id LEFT JOIN supplier su ON su.id=p.supplier_id WHERE p.id=?",id);
   var qs=s.list("SELECT * FROM quality_index WHERE product_id=? ORDER BY period_start DESC,computed_at DESC,id DESC",id);for(var q:qs)q.put("dims",s.parse(q.get("dim_scores")));
