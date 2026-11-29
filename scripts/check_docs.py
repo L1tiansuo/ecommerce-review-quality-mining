@@ -96,6 +96,50 @@ CHECKS = [
 ]
 
 
+SCENARIO_LO, SCENARIO_HI = 900000001, 900000005
+
+
+def integrity():
+    """库内数据完整性断言：文档数字对了，但数据本身缺一块，一样等于没说。"""
+    problems = []
+    try:
+        n_rev = int(float(mysql("SELECT COUNT(*) FROM review;")[0][0]))
+        n_ana = int(float(mysql("SELECT COUNT(*) FROM review_analysis;")[0][0]))
+        if n_ana != n_rev:
+            problems.append(
+                "分析记录不完整：review_analysis %d 条 / review %d 条（%.1f%%），"
+                "预计算可能被中断；规则读不到这部分评论" % (n_ana, n_rev, 100.0 * n_ana / max(n_rev, 1)))
+
+        rows = mysql("""SELECT r.product_id, COUNT(a.id) FROM review r
+                          LEFT JOIN review_analysis a ON a.review_id = r.id
+                         WHERE r.product_id BETWEEN %d AND %d
+                         GROUP BY r.product_id;""" % (SCENARIO_LO, SCENARIO_HI))
+        ana = {int(float(p)): int(float(c)) for p, c in rows} if rows else {}
+        for pid in range(SCENARIO_LO, SCENARIO_HI + 1):
+            if ana.get(pid, 0) == 0:
+                # GROUP BY 查询在本机 mysql 客户端上偶发返回空，逐商品再核一次
+                try:
+                    ana[pid] = int(float(mysql(
+                        "SELECT COUNT(*) FROM review r JOIN review_analysis a ON a.review_id = r.id "
+                        "WHERE r.product_id = %d;" % pid)[0][0]))
+                except Exception:
+                    ana[pid] = 0
+            if ana.get(pid, 0) == 0:
+                problems.append("剧本商品 %d 没有任何分析记录，预警规则无从判定" % pid)
+
+        for pid in range(SCENARIO_LO, SCENARIO_HI + 1):
+            try:
+                lvl = int(float(mysql(
+                    "SELECT COALESCE(MAX(level),0) FROM alert WHERE product_id = %d;" % pid)[0][0]))
+            except Exception:
+                lvl = 0
+            if lvl != 3:
+                problems.append("剧本商品 %d 未产生红色预警（当前最高级别 %d）" % (pid, lvl))
+    except Exception as e:
+        problems.append("完整性检查无法执行：%s" % str(e)[:120])
+    return problems
+
+
 def same(kind, text, expected):
     v = float(text.replace(",", ""))
     if kind == "wan":
@@ -150,9 +194,18 @@ def main():
 
     dump("严格档不一致", strict_problems)
     dump("宽松档疑似旧值（可能属历史表格，仅提醒）", lenient_problems)
-    if not strict_problems and not lenient_problems:
+
+    integral = integrity()
+    if integral:
+        print("\n数据完整性（%d 处）" % len(integral))
+        for p in integral:
+            print("  " + p)
+    else:
+        print("\n数据完整性：分析记录与评论数一致，五个剧本商品均有分析记录且各自红色报警。")
+
+    if not strict_problems and not lenient_problems and not integral:
         print("\n全部一致。")
-    return 1 if strict_problems else 0
+    return 1 if (strict_problems or integral) else 0
 
 
 if __name__ == "__main__":
