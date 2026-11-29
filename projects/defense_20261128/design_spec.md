@@ -112,12 +112,12 @@
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mining-crop.png | 1440×700 | 2.06 | 评论挖掘任务页整幅截图 | Screenshot | 左侧数据接入 + 右侧任务参数 | adaptive | user | existing | docs/mining.png | text-in-image allowed | P28 主图 |
-| profile-crop.png | 1440×1100 | 1.31 | 商品质量画像整幅截图 | Screenshot | 指数头部 + 雷达 + 趋势 + 情感 + 关键词 | adaptive | user | existing | docs/profile.png | text-in-image allowed | P28 主图 |
-| alerts-crop.png | 1440×820 | 1.76 | 预警与处置列表整幅截图 | Screenshot | 筛选条 + 分级列表 | adaptive | user | existing | docs/alerts.png | text-in-image allowed | P28 主图 |
+| mining-crop.png | 1440×700 | 2.06 | 评论挖掘任务页整幅截图 | Screenshot | 左侧数据接入 + 右侧任务参数 | adaptive | user | existing | docs/mining.png | text-in-image allowed | P25 主图 |
+| profile-crop.png | 1440×1100 | 1.31 | 商品质量画像整幅截图 | Screenshot | 指数头部 + 雷达 + 趋势 + 情感 + 关键词 | adaptive | user | existing | docs/profile.png | text-in-image allowed | P26 主图 |
+| alerts-crop.png | 1214×673 | 1.80 | 预警与处置列表整幅截图（去侧栏） | Screenshot | 筛选条 + 分级列表 | adaptive | user | existing | docs/alerts.png | text-in-image allowed | P27 主图 |
 | dashboard-live-crop.png | 1440×834 | 1.73 | 质量驾驶舱整幅截图 | Screenshot | 四张 KPI 卡 + 趋势分位带 + 品类排行 | adaptive | user | existing | docs/dashboard.png | text-in-image allowed | P28 主图 |
 
-> 驾驶舱截图于 2026-11-29 指标修复后实机重拍（`tools/shoot_dashboard.py`，Playwright + 本机 Edge），KPI 与正文同为在监 1,120、平均 65.8、预警 223，不再使用矢量示意。
+> 三张界面截图于 2026-11-29 预计算补齐后实机重拍（`tools/shoot_screens.py`，Playwright + 本机 Edge）：驾驶舱 KPI 为 1,120 / 65.8 / 349 / 349，画像 S-01 为 6.9 分，预警列表 349 条且 S-01—S-05 全部标红。
 
 ## IX. Content Outline
 
@@ -287,9 +287,9 @@
 - **Audience move**: 以为指标一亮就成 → 看到首轮“全都报警”，并看清它是怎么被修好的
 - **Relationships**: 左栏根因与判定给出因果，右栏六项改动给出动作与文件位置，底部结论条给出四段式结果
 - **Composition**: 左栏「根因（三条可复核证据）＋判定」，右栏「六项改动 / 位置 / 依据」三列表；底部两行结论条
-- **Title**: 把 99.8% 的预警压回 19.9%
+- **Title**: 把 99.8% 的预警压回 31.2%
 - **Core message**: 不是数据脏，是口径把差异抹平——先改指标，再谈阈值
-- **Content**: 61.6% 无方面命中、37.0% 强度为 0；0 强度计入平均；m=30 与先验 0.55；六项改动（0 强度剔除、m 30→10 与自适应、强度连续化、阈值重标、R3/R4 门槛、扫描幂等）；1,118 → 241 → 325 → 223，红色 1,055 → 76（6.8%）
+- **Content**: 两条根因——口径（20.4% 无方面命中、18.0% 强度为 0、m=30 与先验 0.55）与流程（预计算中断，analysis 仅 28,193/125,720 = 22%，剧本 3、5 漏标）；六项改动（0 强度剔除、m 30→10 与自适应、强度连续化、阈值重标、R3/R4 门槛、补齐预计算）；1,118 → 241 → 325 → 349，红色 1,055 → 130（11.6%），橙 165、黄 54
 
 #### Slide 19 - 召回上限
 
@@ -325,7 +325,7 @@
 - **Composition**: 单表四列（规则 / 条件 / 阈值 / 方向），底部两条结论
 - **Title**: 五条规则，红橙黄三级
 - **Core message**: 合并与抑制保证不重复、不放大噪声
-- **Content**: R1—R5；MULTI 合并取最高级；7 天抑制窗口；全量重算后 223 条幂等
+- **Content**: R1—R5；MULTI 合并取最高级；7 天抑制窗口；全量重算后重复执行不新增条目
 
 #### Slide 23 - 处置留痕
 
@@ -363,7 +363,7 @@
 - **Composition**: 左侧竖幅截图（512×391），右侧四条编号注解
 - **Title**: 商品画像：从指数一路追溯到原文
 - **Core message**: 每个扣分都能追到一句话
-- **Content**: 指数与等级 26.6、六维雷达双序列、情感分布 16.67 / 83.33、评论证据
+- **Content**: 指数与等级 6.9（极差）、六维雷达双序列、情感分布 16.67 / 83.33、评论证据
 
 #### Slide 27 - 预警与处置页
 
@@ -381,7 +381,7 @@
 - **Composition**: 左侧整幅截图（720×417），右侧四条编号注解
 - **Title**: 驾驶舱：四个数字对应四个动作
 - **Core message**: 一屏回答管多少、好不好、差在哪、是否处置
-- **Content**: 在监 1,120、平均 65.8（较上期 +0.32）、p10—p90 分位带、待处置 223（占在监 19.9%）
+- **Content**: 在监 1,120、平均 65.8（较上期 +0.32）、p10—p90 分位带、待处置 349（占在监 31.2%）
 
 ### Part 6: 验证
 
@@ -439,7 +439,7 @@
 - **Composition**: 三列对照表（指标 / 第一次 / 第二次），下方两条说明
 - **Title**: 两次清库重灌，得到同一组数字
 - **Core message**: 扫描改全量重算，结果与执行次数无关
-- **Content**: 125,720 / 1,120 / 223 / 65.2 / 5-5；镜像内 class 可校验
+- **Content**: 125,720 / 1,120 / 349 / 65.2 / 5-5；镜像内 class 可校验
 
 #### Slide 35 - 交付物
 
