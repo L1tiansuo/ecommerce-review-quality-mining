@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">五 · 验证</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">2 / 4</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">双人标注一致性：Kappa 0.757</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<rect x="72" y="268" width="190" height="60" fill="none" stroke="#5A6672" stroke-width="1"/><text x="167" y="306" font-size="22" fill="#1F2328" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">① 制定规范</text><rect x="318" y="268" width="190" height="60" fill="none" stroke="#5A6672" stroke-width="1"/><text x="413" y="306" font-size="22" fill="#1F2328" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">② 双人标注</text><rect x="564" y="268" width="190" height="60" fill="none" stroke="#5A6672" stroke-width="1"/><text x="659" y="306" font-size="22" fill="#1F2328" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">③ 一致性检验</text><rect x="810" y="268" width="190" height="60" fill="none" stroke="#5A6672" stroke-width="1"/><text x="905" y="306" font-size="22" fill="#1F2328" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">④ 分歧仲裁</text><line x1="266" y1="298" x2="294" y2="298" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="295,293 305,298 295,303" fill="#5A6672"/><line x1="512" y1="298" x2="540" y2="298" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="541,293 551,298 541,303" fill="#5A6672"/><line x1="758" y1="298" x2="786" y2="298" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="787,293 797,298 787,303" fill="#5A6672"/><text x="72" y="404" font-size="56" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">Kappa 0.757</text><text x="396" y="396" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">首轮 0.698 未达 0.7 门槛，定位为“甲粒度偏粗”，重标后达标</text><text x="72" y="452" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">300 条评论、410 个方面，其中 33 行双标，极性一致率 96.1%。</text><text x="72" y="486" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">分歧最大处在“中”的判定：客观陈述（如“全书 320 页”）是否应计入中性评价。</text><text x="72" y="520" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">规范 v2 给出五条规则与 10 个示例，示例全部取自甲未标注的 176—300 段。</text><rect x="72" y="590" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="623" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">标注质量本身须可被检验，否则指标没有意义。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：data/eval/annotation_quality.json；data/eval/标注规范v2.md</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">30</text>
+</g>
+</svg>

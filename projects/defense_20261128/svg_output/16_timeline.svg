@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三 · 关键实现</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">3 / 11</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">直接平移会保留十二年跨度</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="268" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三种时间对齐方案与判定</text><text x="72" y="318" font-size="24" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif">直接平移</text><text x="372" y="318" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">12 年跨度原样保留，近 7 天几乎无数据</text><text x="1208" y="318" font-size="22" fill="#D9822B" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">不可用</text><line x1="72" y1="352" x2="1208" y2="352" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="404" font-size="24" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif">线性压缩至 400 天</text><text x="372" y="404" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">八成评论挤入两个月，月度曲线呈台阶</text><text x="1208" y="404" font-size="22" fill="#D9822B" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">不可用</text><line x1="72" y1="438" x2="1208" y2="438" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="490" font-size="24" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">加权分位归一化</text><text x="372" y="490" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">13 个月逐月递增，近 90 天样本充足</text><text x="1208" y="490" font-size="22" fill="#0C8778" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">采用</text><line x1="72" y1="524" x2="1208" y2="524" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="596" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">归一化只改变绝对时间与月间隔，不改变同月内的先后顺序；权重表与锚点位于数据管理页。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：说明书 7.1；scripts/build_dataset.py</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">16</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三 · 关键实现</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">6 / 11</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">词表方案的召回上限为 45.6%</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<rect x="72" y="282" width="518.1268292682927" height="56" fill="#0C8778"/><text x="331.06341463414634" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">187</text><rect x="590.1268292682927" y="282" width="135.7658536585366" height="56" fill="#2F5597"/><text x="658.009756097561" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">49</text><rect x="725.8926829268293" y="282" width="482.10731707317075" height="56" fill="#D9822B"/><text x="966.9463414634147" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">174</text><text x="72" y="266" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">410 个金标方面的构成</text><text x="72" y="396" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">A 类 49 个</text><text x="264" y="396" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">同维度有词，但被归到其他特性——扩充词表可救</text><text x="72" y="468" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">B 类 174 个</text><text x="264" y="468" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">整条评论没有任何该维度线索——只有模型能救</text><text x="72" y="540" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">可达上限</text><text x="264" y="540" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">187 ÷ 410 = 0.456；补全 A 类也只到 0.576</text><rect x="72" y="606" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="639" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">结论：召回偏低并非调参问题，而是 78% 的无证据方面超出词表能力。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：scripts/_ceiling_detail.py；300 条金标共 410 个方面</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">19</text>
+</g>
+</svg>

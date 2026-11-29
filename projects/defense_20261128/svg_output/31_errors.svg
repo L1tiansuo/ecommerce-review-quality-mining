@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">五 · 验证</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">3 / 4</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">误报源于词歧义，漏报源于表达迂回</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<line x1="640" y1="258" x2="640" y2="536" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="284" font-size="22" fill="#D9822B" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">误报（fp）：词歧义</text><text x="72" y="340" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“这本书很好看”</text><text x="72" y="366" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“好看”被判为外观设计</text><text x="72" y="416" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“值得一读”</text><text x="72" y="442" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“值得”被判为性价比</text><text x="72" y="492" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“质量不错”</text><text x="72" y="518" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“质量”这一泛词命中多个维度</text><text x="688" y="284" font-size="22" fill="#2F5597" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">漏报（fn）：表达迂回</text><text x="688" y="340" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“用了一周就充不进电”</text><text x="688" y="366" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">未出现“续航”词面</text><text x="688" y="416" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“和图片不是一个东西”</text><text x="688" y="442" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">未出现“相符”类词</text><text x="688" y="492" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">“客服让我自己联系厂家”</text><text x="688" y="518" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">转述无态度，识别不到</text><rect x="72" y="560" width="1136" height="86" fill="#F5F7F6"/><text x="96" y="593" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">已处理：剔除“好看”“值得”等歧义词，补充“太贵”“值得买”等短语。</text><text x="96" y="627" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">其余方面交由弱监督模型补足，本轮不再扩充词表。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：scripts/_fp_examples.py；词表 v2：30 个特性、190 个同义词</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">31</text>
+</g>
+</svg>

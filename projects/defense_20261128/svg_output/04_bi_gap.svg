@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">一 · 问题与立论</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">2 / 4</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">通用 BI 可计算统计量，难以给出质量结论</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="218" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">通用 BI 与后台报表止步于计数：既不定义质量维度，也不回答整改之后是否变好。</text>
+<line x1="640" y1="262" x2="640" y2="560" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="286" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">通用工具所能提供</text><text x="72" y="336" font-size="28" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">描述性统计</text><circle cx="77" cy="379" r="3" fill="#5A6672"/><text x="96" y="386" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">词频与词云：高频词不等同于质量问题</text><circle cx="77" cy="423" r="3" fill="#5A6672"/><text x="96" y="430" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">评分分布：同时受刷单与凑单影响</text><circle cx="77" cy="467" r="3" fill="#5A6672"/><text x="96" y="474" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">情感极性：单条评论一种极性，拆不到方面</text><circle cx="77" cy="511" r="3" fill="#5A6672"/><text x="96" y="518" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">趋势曲线：只反映总量，不反映结构变化</text><text x="688" y="286" font-size="16" fill="#0C8778" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">质量指标必须回答的四个问题</text><text x="688" y="336" font-size="28" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">可归因的质量指标</text><circle cx="693" cy="379" r="3" fill="#0C8778"/><text x="712" y="386" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">维度固定：六个质量维度，跨商品可比较</text><circle cx="693" cy="423" r="3" fill="#0C8778"/><text x="712" y="430" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">时间衰减：新近发布的评论权重更高</text><circle cx="693" cy="467" r="3" fill="#0C8778"/><text x="712" y="474" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">样本校正：三条评论不足以支撑结论</text><circle cx="693" cy="511" r="3" fill="#0C8778"/><text x="712" y="518" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">闭环留痕：预警、处置与复评均有记录</text><rect x="72" y="590" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="623" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">这四点决定了系统主线：方面级情感 → 质量指数 → 分级预警 → 处置留痕。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">对照依据：GB/T 8567 需求规格框架与方面级情感分析文献</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">04</text>
+</g>
+</svg>

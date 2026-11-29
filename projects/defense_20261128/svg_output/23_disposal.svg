@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三 · 关键实现</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">10 / 11</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">每条预警均由人工签署处置意见</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<rect x="72" y="320" width="220" height="64" fill="none" stroke="#0C8778" stroke-width="1.5"/><text x="182" y="360" font-size="22" fill="#1F2328" text-anchor="middle" font-family="Times New Roman, SimSun, 宋体, serif">待处置</text><text x="72" y="412" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">处置人 · 时间 · 意见</text><rect x="432" y="200" width="300" height="62" fill="none" stroke="#5A6672" stroke-width="1"/><text x="452" y="228" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">已确认</text><text x="452" y="250" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">真问题，转人工跟进</text><line x1="294" y1="352" x2="428" y2="231" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="427,226 437,231 427,236" fill="#0C8778"/><rect x="432" y="300" width="300" height="62" fill="none" stroke="#5A6672" stroke-width="1"/><text x="452" y="328" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">已忽略</text><text x="452" y="350" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">误报，须写明理由</text><line x1="294" y1="352" x2="428" y2="331" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="427,326 437,331 427,336" fill="#0C8778"/><rect x="432" y="400" width="300" height="62" fill="none" stroke="#5A6672" stroke-width="1"/><text x="452" y="428" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">标记已处理</text><text x="452" y="450" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">已核实，留痕备查</text><line x1="294" y1="352" x2="428" y2="431" stroke="#E3E8E6" stroke-width="1.5"/><polygon points="427,426 437,431 427,436" fill="#0C8778"/><text x="72" y="500" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">每条预警均需人工签署处置意见：确认为真问题并转人工跟进，忽略须写明理由，已处理须留痕；<tspan x="72" dy="34">处置记录连同操作日志保留 180 天，审计可查。</tspan></text><text x="72" y="580" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">本期不做工单状态机与整改复评：两者取决于组织流程，超出课程可验证的范围。</text><rect x="72" y="604" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="637" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">留痕的价值在于可追责：预警从不静默消失，每条都有处理人与处理时间。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：说明书 5.4 FR-16/17；docs/测试报告.md</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">23</text>
+</g>
+</svg>

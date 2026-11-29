@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">七 · 结论</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">1 / 1</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">证明了度量可行，也如实列出三处局限</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="280" font-size="22" fill="#0C8778" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">已达成</text><text x="72" y="330" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 指数可用：区间 6.9—99.6，红色 6.8%，重灌幂等</text><text x="72" y="366" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 方面可用：P 0.721 / R 0.720，召回首次达标</text><text x="72" y="402" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 工程可用：P95 8.6 ms，一条命令起停</text><text x="72" y="476" font-size="22" fill="#D9822B" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">尚存局限</text><text x="72" y="526" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 中性金标缺失：三分类只能报实测，不能验收</text><text x="72" y="562" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 长尾方面仍有 174 个无线索，需人工标注扩到 1,500 条</text><text x="72" y="598" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">· 单机部署，未做分库与高可用</text><line x1="640" y1="262" x2="640" y2="600" stroke="#E3E8E6" stroke-width="1"/><text x="688" y="280" font-size="22" fill="#5A6672" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">分工</text><text x="688" y="326" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">甲　数据管道、指数与预警引擎、说明书</text><text x="688" y="360" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">乙　方面识别、300 条金标、刷评规则</text><text x="688" y="394" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">丙　情感模型、画像与检索接口</text><text x="688" y="428" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">丁　前端三页、Docker 编排、性能优化</text><text x="688" y="512" font-size="28" fill="#0C8778" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">谢谢，请评委提问。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">软件工程课程设计 · 2026 年 11 月</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">36</text>
+</g>
+</svg>

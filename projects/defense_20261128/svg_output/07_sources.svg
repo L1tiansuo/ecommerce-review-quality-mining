@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">二 · 需求与方案</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">1 / 7</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">需求来自三条独立线索的交叉验证</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="218" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">文献定框架，数据定可行性，场景定优先级。</text>
+<line x1="72" y1="302" x2="412" y2="302" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="288" font-size="26" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">文献与标准</text><text x="72" y="344" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">GB/T 8567 与 IEEE 830 确定<tspan x="72" dy="34">文档框架；ABSA 综述确定六维</tspan><tspan x="72" dy="34">质量特性。</tspan></text><text x="72" y="512" font-size="28" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">→ 12 条</text><line x1="452" y1="302" x2="792" y2="302" stroke="#E3E8E6" stroke-width="1"/><text x="452" y="288" font-size="26" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">数据探查</text><text x="452" y="344" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">10cats 与 yf_amazon 的字段<tspan x="452" dy="34">与分布，决定哪些指标算得出</tspan><tspan x="452" dy="34">来。</tspan></text><text x="452" y="512" font-size="28" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">→ 5 条</text><line x1="832" y1="302" x2="1172" y2="302" stroke="#E3E8E6" stroke-width="1"/><text x="832" y="288" font-size="26" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">场景推演</text><text x="832" y="344" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">质量管理员一日的工作流，决<tspan x="832" dy="34">定功能优先级与界面组织。</tspan></text><text x="832" y="512" font-size="28" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">→ 4 条</text><rect x="72" y="566" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="599" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">三条线索的交叉结果写入 21 条功能需求，每条需求均可回溯至其中一个来源。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：说明书第 4 章 需求获取与分析</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">07</text>
+</g>
+</svg>

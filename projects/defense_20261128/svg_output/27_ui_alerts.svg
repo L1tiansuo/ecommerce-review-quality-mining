@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">四 · 系统实现</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">3 / 4</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">预警与处置：分级列表与处置入口</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="218" font-size="22" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">预警按级别、品类与状态筛选，每条预警在同一行内完成核查与处置。</text>
+<image href="../images/alerts-crop.png" x="72" y="232" width="700" height="399" preserveAspectRatio="xMidYMid slice"/><text x="812" y="254" font-size="16" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">01</text><text x="846" y="254" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">筛选条件</text><text x="846" y="284" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">状态、级别、品类三个维度组合筛选，另设规<tspan x="846" dy="26">则扫描与 PDF 台账</tspan></text><text x="812" y="354" font-size="16" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">02</text><text x="846" y="354" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">级别色标</text><text x="846" y="384" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">红、橙、黄三色标记行首，与规则命中的级别<tspan x="846" dy="26">一致</tspan></text><text x="812" y="454" font-size="16" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">03</text><text x="846" y="454" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">规则证据</text><text x="846" y="484" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">每一行可追溯到触发该预警的规则与数值</text><text x="812" y="554" font-size="16" fill="#0C8778" text-anchor="start" font-family="Cambria, Times New Roman, serif">04</text><text x="846" y="554" font-size="22" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">处置动作</text><text x="846" y="584" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">确认、忽略、标记已处理三种操作，均记录处<tspan x="846" dy="26">置人与时间</tspan></text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">界面截图：预警与处置（分级列表）· 1440 × 820</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">27</text>
+</g>
+</svg>
