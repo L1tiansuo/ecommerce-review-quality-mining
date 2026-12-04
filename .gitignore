@@ -29,3 +29,4 @@ release/*.jar.bak
 dist/
 
 projects/*/exports/.pptx-build-*/
+~$*
