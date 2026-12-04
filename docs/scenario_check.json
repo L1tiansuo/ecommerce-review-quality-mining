@@ -1,42 +1,166 @@
 {
-    "S-01":  {
-                 "product_id":  900000001,
-                 "qi":  26.61,
-                 "grade":  1,
-                 "alert_level":  3,
-                 "fake7_ratio":  1,
-                 "neg7_ratio":  1
-             },
-    "S-02":  {
-                 "product_id":  900000002,
-                 "qi":  30.32,
-                 "grade":  1,
-                 "alert_level":  3,
-                 "fake7_ratio":  1,
-                 "neg7_ratio":  1
-             },
-    "S-03":  {
-                 "product_id":  900000003,
-                 "qi":  82.43,
-                 "grade":  4,
-                 "alert_level":  3,
-                 "fake7_ratio":  1,
-                 "neg7_ratio":  0
-             },
-    "S-04":  {
-                 "product_id":  900000004,
-                 "qi":  46.2,
-                 "grade":  1,
-                 "alert_level":  3,
-                 "fake7_ratio":  1,
-                 "neg7_ratio":  1
-             },
-    "S-05":  {
-                 "product_id":  900000005,
-                 "qi":  82.24,
-                 "grade":  4,
-                 "alert_level":  3,
-                 "fake7_ratio":  1,
-                 "neg7_ratio":  0
-             }
+  "_generated_at": "2026-12-02 20:09:01",
+  "_source": "quality-review-mysql-1 / quality_index + alert + review_analysis（近 7 日窗口）",
+  "scenarios": {
+    "S-01": {
+      "product_id": 900000001,
+      "period": "2026-11",
+      "qi": 6.92,
+      "grade": 1,
+      "alert_level": 3,
+      "rules": [
+        {
+          "rule": "R1",
+          "level": 3,
+          "metric": 6.92
+        },
+        {
+          "rule": "R2",
+          "level": 3,
+          "metric": 0.067
+        },
+        {
+          "rule": "R4",
+          "level": 3,
+          "metric": 1.0
+        }
+      ],
+      "lowest_dim": {
+        "code": "quality",
+        "score": 0.067,
+        "n": 63
+      },
+      "fake7_ratio": 1.0,
+      "neg7_ratio": 1.0,
+      "n7": 49
+    },
+    "S-02": {
+      "product_id": 900000002,
+      "period": "2026-11",
+      "qi": 12.44,
+      "grade": 1,
+      "alert_level": 3,
+      "rules": [
+        {
+          "rule": "R1",
+          "level": 3,
+          "metric": 12.44
+        },
+        {
+          "rule": "R2",
+          "level": 3,
+          "metric": 0.1244
+        },
+        {
+          "rule": "R3",
+          "level": 3,
+          "metric": 2.0
+        },
+        {
+          "rule": "R4",
+          "level": 3,
+          "metric": 1.0
+        },
+        {
+          "rule": "R5",
+          "level": 3,
+          "metric": 0.8698
+        }
+      ],
+      "lowest_dim": {
+        "code": "quality",
+        "score": 0.1244,
+        "n": 40
+      },
+      "fake7_ratio": 1.0,
+      "neg7_ratio": 1.0,
+      "n7": 40
+    },
+    "S-03": {
+      "product_id": 900000003,
+      "period": "2026-11",
+      "qi": 99.58,
+      "grade": 5,
+      "alert_level": 3,
+      "rules": [
+        {
+          "rule": "R4",
+          "level": 3,
+          "metric": 1.0
+        }
+      ],
+      "lowest_dim": {
+        "code": "quality",
+        "score": 0.9958,
+        "n": 120
+      },
+      "fake7_ratio": 1.0,
+      "neg7_ratio": 0.0,
+      "n7": 120
+    },
+    "S-04": {
+      "product_id": 900000004,
+      "period": "2026-11",
+      "qi": 27.58,
+      "grade": 1,
+      "alert_level": 3,
+      "rules": [
+        {
+          "rule": "R1",
+          "level": 3,
+          "metric": 27.58
+        },
+        {
+          "rule": "R2",
+          "level": 3,
+          "metric": 0.1431
+        },
+        {
+          "rule": "R3",
+          "level": 3,
+          "metric": 2.0
+        },
+        {
+          "rule": "R4",
+          "level": 3,
+          "metric": 1.0
+        },
+        {
+          "rule": "R5",
+          "level": 3,
+          "metric": 0.8513
+        }
+      ],
+      "lowest_dim": {
+        "code": "appearance",
+        "score": 0.1431,
+        "n": 35
+      },
+      "fake7_ratio": 1.0,
+      "neg7_ratio": 1.0,
+      "n7": 35
+    },
+    "S-05": {
+      "product_id": 900000005,
+      "period": "2026-11",
+      "qi": 99.49,
+      "grade": 5,
+      "alert_level": 3,
+      "rules": [
+        {
+          "rule": "R4",
+          "level": 3,
+          "metric": 1.0
+        }
+      ],
+      "lowest_dim": {
+        "code": "quality",
+        "score": 0.9949,
+        "n": 25
+      },
+      "fake7_ratio": 1.0,
+      "neg7_ratio": 0.0,
+      "n7": 25
+    }
+  }
 }

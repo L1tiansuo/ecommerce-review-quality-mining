@@ -398,7 +398,7 @@ vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(1, 3), min_df=3, max_feat
 clf = CalibratedClassifierCV(LinearSVC(C=1.0, class_weight="balanced"), cv=3)
 ```
 
-- 训练集：`online_shopping_10_cats` + `ChnSentiCorp`，二分类标签映射为 pos/neg；中评没有标注，**先做二分类，再用置信度区间 [0.4, 0.6] 划为 neu**（在报告里如实说明这是工程近似）。
+- 训练集：**只用 `online_shopping_10_cats`**（`--csv` 单文件入口，62 774 条清洗去重后留出 1 000 条测试，实际训练 61 573 条）。`ChnSentiCorp` **不进训练**，只做跨域对照（`scripts/cross_domain.py` → `docs/cross_domain_metrics.json`），原因见 5.1 节。二分类标签映射为 pos/neg；中评没有标注，**先做二分类，再用置信度区间 [0.4, 0.6] 划为 neu**（在报告里如实说明这是工程近似）。
 - 可选升级：`hfl/chinese-roberta-wwm-ext`，3 epoch，lr 2e-5，batch 32。有显卡才做，**只在基线 macro-F1 < 0.85 时才做**。
 - 目标：macro-F1 ≥ 0.85（测试集 1000 条，与训练集同分布但不同商品）。
 
