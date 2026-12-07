@@ -112,10 +112,10 @@
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mining-crop.png | 1440×700 | 2.06 | 评论挖掘任务页整幅截图 | Screenshot | 左侧数据接入 + 右侧任务参数 | adaptive | user | existing | docs/mining.png | text-in-image allowed | P25 主图 |
-| profile-crop.png | 1440×1100 | 1.31 | 商品质量画像整幅截图 | Screenshot | 指数头部 + 雷达 + 趋势 + 情感 + 关键词 | adaptive | user | existing | docs/profile.png | text-in-image allowed | P26 主图 |
-| alerts-crop.png | 1214×673 | 1.80 | 预警与处置列表整幅截图（去侧栏） | Screenshot | 筛选条 + 分级列表 | adaptive | user | existing | docs/alerts.png | text-in-image allowed | P27 主图 |
-| dashboard-live-crop.png | 1440×834 | 1.73 | 质量驾驶舱整幅截图 | Screenshot | 四张 KPI 卡 + 趋势分位带 + 品类排行 | adaptive | user | existing | docs/dashboard.png | text-in-image allowed | P28 主图 |
+| mining-crop.png | 1440×700 | 2.06 | 评论挖掘任务页整幅截图 | Screenshot | 左侧数据接入 + 右侧任务参数 | adaptive | user | existing | docs/mining.png | text-in-image allowed | P26 主图 |
+| profile-crop.png | 1440×1100 | 1.31 | 商品质量画像整幅截图 | Screenshot | 指数头部 + 雷达 + 趋势 + 情感 + 关键词 | adaptive | user | existing | docs/profile.png | text-in-image allowed | P27 主图 |
+| alerts-crop.png | 1214×673 | 1.80 | 预警与处置列表整幅截图（去侧栏） | Screenshot | 筛选条 + 分级列表 | adaptive | user | existing | docs/alerts.png | text-in-image allowed | P28 主图 |
+| dashboard-live-crop.png | 1440×834 | 1.73 | 质量驾驶舱整幅截图 | Screenshot | 四张 KPI 卡 + 趋势分位带 + 品类排行 | adaptive | user | existing | docs/dashboard.png | text-in-image allowed | P29 主图 |
 
 > 三张界面截图于 2026-11-29 预计算补齐后实机重拍（`tools/shoot_screens.py`，Playwright + 本机 Edge）：驾驶舱 KPI 为 1,120 / 65.8 / 349 / 349，画像 S-01 为 6.9 分，预警列表 349 条且 S-01—S-05 全部标红。
 
@@ -138,8 +138,8 @@
 - **Relationships**: 七行索引纵向排列，编号—章节—说明—页码四段对齐
 - **Composition**: 七行索引，编号 + 章节名 + 一句话说明 + 页码范围，行间发丝线
 - **Title**: 汇报结构
-- **Core message**: 全篇 35 页，按“问题—方案—实现—验证—交付—结论”推进
-- **Content**: 一 问题与立论（P3—6）、二 需求与方案（P7—13）、三 关键实现（P14—23）、四 系统实现（P24—27）、五 验证（P28—31）、六 工程与交付（P32—34）、七 结论（P35）
+- **Core message**: 全篇 37 页，按“问题—方案—实现—验证—交付—结论”推进
+- **Content**: 一 问题与立论（P3—6）、二 需求与方案（P7—13）、三 关键实现（P14—25）、四 系统实现（P26—29）、五 验证（P30—33）、六 工程与交付（P34—36）、七 结论（P37）
 
 ### Part 2: 问题与立论
 
@@ -273,16 +273,26 @@
 - **Core message**: 加权分位归一化是唯一可用方案
 - **Content**: 直接平移、线性压缩、加权分位归一化；归一化只改时间不改顺序
 
-#### Slide 17 - 指数公式
+#### Slide 17 - 模型分工
+
+- **Audience move**: 看到一个模型竟有两套指标 → 明白这是两个模型
+- **Relationships**: 左右两列同构对照，七行一一对应
+- **Composition**: 三列表（行标签 / 方面识别模型 / 情感分类模型）＋ 底部结论条
+- **Title**: 两个模型：一个定维度，一个定极性
+- **Core message**: 两个模型独立训练、独立评测；方面定维度，情感定评论正负与可信度，指数里按样本权重汇合
+- **Content**: 七行对照——回答的问题、训练数据、方法、输出、指标、落到字段、实际用途（方面模型定特性与六维归属；情感模型判正负，供差评率与星级背离）；F1 0.685（特性级）对 0.943（二分类）
+- **Lead**: 同一条评论过两个模型：一个给维度、一个给正负；分工不同，下面逐项对照
+
+#### Slide 18 - 指数公式
 
 - **Audience move**: 想知道分数怎么来的 → 四步公式
 - **Relationships**: 四行公式纵向排列，步骤名与公式左右呼应
 - **Composition**: 四行公式，左步骤名、中公式（衬线）、下注释
 - **Title**: 四个步骤，得到一个 0—100 的分数
 - **Core message**: 可手算、可复现
-- **Content**: 维度得分（c_i 时间衰减，半衰期 90 天；p_i 为该评论刷评概率，越高权重越低）、映射 0—1、贝叶斯收缩、加权合成；六项权重
+- **Content**: 维度得分（v_i 为该评论在此维度的强度，窗口分与整句分按 0.65 / 0.35 融合后取 tanh；同维度多特性取均值；c_i 时间衰减，半衰期 90 天；p_i 为该评论刷评概率，越高权重越低）、映射 0—1、贝叶斯收缩、加权合成；六项权重
 
-#### Slide 18 - 转折点
+#### Slide 19 - 转折点
 
 - **Audience move**: 以为指标一亮就成 → 看到首轮“全都报警”，并看清它是怎么被修好的
 - **Relationships**: 左栏「两条主因＋一条可复核证据＋两条背景」给出因果，右栏六项改动给出动作与文件位置，底部结论条给出四段式结果
@@ -291,7 +301,7 @@
 - **Core message**: 分数被压回先验，不是覆盖率低——零值计入与收缩过强才是主因
 - **Content**: 主因两条——命中里 18.0% 强度为 0 却被当作中性计入均值；m=30、先验 0.55 使单维先验权重过半，全员齐亮（m 30→10 时 QI 极差 5.2→11.4，可复核）。背景两条（非主因）——20.4% 评论无任何方面命中，只让证据更稀，不足以把 1,120 个商品压到 55—59；预计算中断，analysis 仅 28,193/125,720=22%，剧本 3、5 漏标。六项改动（0 强度剔除、m 30→10 与自适应、强度连续化、阈值重标、R3/R4 门槛、补齐预计算）；1,118 → 241 → 325 → 349，红色 1,055 → 130（11.6%），橙 165、黄 54
 
-#### Slide 19 - 召回上限
+#### Slide 20 - 召回上限
 
 - **Audience move**: 以为调参就能提召回 → 看到词表能力上限
 - **Relationships**: 单条分段条形横向展开，段长即占比
@@ -300,35 +310,35 @@
 - **Core message**: 78% 的无证据方面超出词表能力
 - **Content**: A 类 49、B 类 174、上限 0.456、补全 A 类到 0.576
 
-#### Slide 20 - 方案对比
+#### Slide 21 - 方案对比
 
 - **Audience move**: 不知为何选弱监督 → 看到五种方案的差距
 - **Relationships**: 五行条形纵向排列，条形长度即差距
 - **Composition**: 五行条形对比，右端为 F1 数值与一句评语
-- **Title**: 五种方案对比，一种上线
+- **Title**: 方面识别：五种方案，一种上线
 - **Core message**: 词表 ∪ 弱监督模型是性价比最优
 - **Content**: 0.557 / 0.589 / 0.568 / 0.449 / 0.685；3,000 条弱标注约 2 元；召回 0.454→0.720
 - **Lead**: 两行——① 评测按方面实例计：预测与金标同码记 TP、多报记 FP、漏报记 FN，300 条统一累加；② 这是多标签集合匹配，没有“正确预测为负”的位置，也就没有 TN
 
-#### Slide 21 - 情感分析
+#### Slide 22 - 情感分析
 
 - **Audience move**: 看到 0.943 就以为是三分类 → 理解口径
 - **Relationships**: 判断在左上、证据在右下，同页信息按一条主线排列
 - **Composition**: 左侧二分类混淆矩阵与 F1，右侧三分类说明
-- **Title**: 0.943 为二分类结果，三分类不作宣称
+- **Title**: 情感分类：二分类 0.943，三分类不作宣称
 - **Core message**: 如实呈现输出，验收只认二分类
-- **Content**: 473 / 27 / 30 / 470；macro-F1 0.943；缺中性金标，三分类宏平均 0.629 不可复现
+- **Content**: 475 / 31 / 26 / 468（与 docs/metrics.json 的 confusion_matrix 一致）；macro-F1 0.943；缺中性金标，三分类宏平均 0.629 不可复现
 
-#### Slide 22 - 预警规则
+#### Slide 23 - 预警规则
 
 - **Audience move**: 想知道预警怎么定 → 五条规则与三级阈值
-- **Relationships**: 单表自上而下推进，列宽固定，数值右对齐
-- **Composition**: 单表四列（规则 / 条件 / 阈值 / 方向），底部两条结论
+- **Relationships**: 单表自上而下推进，列宽固定，数值右对齐；末列标时间轴
+- **Composition**: 单表五列（规则 / 条件 / 阈值 / 方向 / 时间轴），底部三条结论
 - **Title**: 五条规则，红橙黄三级
 - **Core message**: 合并与抑制保证不重复、不放大噪声
-- **Content**: R1—R5；MULTI 合并取最高级；7 天抑制窗口；全量重算后重复执行不新增条目
+- **Content**: R1—R5，阈值列按黄→橙→红由轻到重排列（R1／R2 只有红橙两级，与 AlertService 的 lower 分支一致）；时间轴列区分两套时钟——R1／R2／R5 按自然月（R5 为环比），R3／R4 按 7 日与 28 日滚动窗口，以最新一期指数的期终日期为终点；MULTI 合并取最高级；7 天抑制窗口；全量重算后重复执行不新增条目
 
-#### Slide 23 - 处置留痕
+#### Slide 24 - 处置留痕
 
 - **Audience move**: 关心预警之后做什么 → 三个处置动作与留痕
 - **Relationships**: 四状态横向排列，自待处置分出三条处置路径
@@ -337,7 +347,7 @@
 - **Core message**: 留痕的价值在于可追责
 - **Content**: 确认 / 忽略 / 标记已处理；保留 180 天；本期不做工单与复评的原因
 
-#### Slide 24 - 性能优化
+#### Slide 25 - 性能优化
 
 - **Audience move**: 怀疑性能靠硬件堆 → 看到五次改动的量化路径
 - **Relationships**: 五行步骤纵向排列，耗时与做法同排对照
@@ -348,7 +358,7 @@
 
 ### Part 5: 系统实现
 
-#### Slide 25 - 挖掘任务页
+#### Slide 26 - 挖掘任务页
 
 - **Audience move**: 只在文档里见过系统 → 看到真实界面
 - **Relationships**: 左图右注：一幅界面配四条编号注解，编号与图中区块一一对应
@@ -357,7 +367,7 @@
 - **Core message**: 数据接入与参数在同一屏闭环
 - **Content**: 数据接入、任务参数、参数落库、任务入口四条注解
 
-#### Slide 26 - 商品画像页
+#### Slide 27 - 商品画像页
 
 - **Audience move**: 怀疑指数不可解释 → 看到指数可追到原文
 - **Relationships**: 左图右注：一幅界面配四条编号注解，编号与图中区块一一对应
@@ -366,7 +376,7 @@
 - **Core message**: 每个扣分都能追到一句话
 - **Content**: 指数与等级 6.9（极差）、六维雷达双序列、情感分布 16.67 / 83.33、评论证据
 
-#### Slide 27 - 预警与处置页
+#### Slide 28 - 预警与处置页
 
 - **Audience move**: 想看处置是否可操作 → 看到列表与动作
 - **Relationships**: 左图右注：一幅界面配四条编号注解，编号与图中区块一一对应
@@ -375,7 +385,7 @@
 - **Core message**: 一条预警在一行内完成核查与处置
 - **Content**: 筛选条件、级别色标、规则证据、处置动作
 
-#### Slide 28 - 驾驶舱
+#### Slide 29 - 驾驶舱
 
 - **Audience move**: 想知道整体水平怎么看 → 四个数字对应四个动作
 - **Relationships**: 左图右注：整幅界面截图配四条编号注解，编号与图中区块一一对应
@@ -386,7 +396,7 @@
 
 ### Part 6: 验证
 
-#### Slide 29 - 验收结果
+#### Slide 30 - 验收结果
 
 - **Audience move**: 想知道是否真的达标 → 十一条逐项对照
 - **Relationships**: 单表自上而下推进，行高一致，未达项以暖橙标出
@@ -395,7 +405,7 @@
 - **Core message**: 达标与未达成都写清楚
 - **Content**: AC-01—AC-08 通过；NFR-07 0.943；NFR-08/09 0.721/0.720；NFR-10 0.608 未达
 
-#### Slide 30 - 标注一致性
+#### Slide 31 - 标注一致性
 
 - **Audience move**: 怀疑金标质量 → 看到双标与仲裁过程
 - **Relationships**: 四步流程横向推进，下方以一致性系数收束
@@ -404,7 +414,7 @@
 - **Core message**: 标注质量本身可被检验
 - **Content**: 首轮 0.698 → 重标达标；300 条 / 410 方面；33 行双标、96.1% 一致；规范 v2 五条规则
 
-#### Slide 31 - 误报与漏报
+#### Slide 32 - 误报与漏报
 
 - **Audience move**: 想知道错误长什么样 → 六条真实例句
 - **Relationships**: 左右两栏对照，中线分隔，一侧为结果，另一侧为解释或动作
@@ -413,7 +423,7 @@
 - **Core message**: 词表修歧义，模型补表达
 - **Content**: “这本书很好看”“值得一读”“质量不错”；“用了一周就充不进电”等；已做的两条修正
 
-#### Slide 32 - 注入场景
+#### Slide 33 - 注入场景
 
 - **Audience move**: 怀疑演示可复现 → 五个剧本每次都命中
 - **Relationships**: 单表自上而下推进，列宽固定，末列给出结论
@@ -424,7 +434,7 @@
 
 ### Part 7: 工程与交付
 
-#### Slide 33 - 容器部署
+#### Slide 34 - 容器部署
 
 - **Audience move**: 担心换机跑不起来 → 一条命令四容器
 - **Relationships**: 容器拓扑居中，左右两侧说明块夹持
@@ -433,7 +443,7 @@
 - **Core message**: 按健康检查顺序启动，三步交接
 - **Content**: docker compose up -d；三处国内镜像本地化（Maven 97 s、PyPI 225 KB/s、node 46 s）；678.6 MB + 9.1 MB
 
-#### Slide 34 - 幂等重灌
+#### Slide 35 - 幂等重灌
 
 - **Audience move**: 怀疑数字是“跑出来的” → 两次重灌完全一致
 - **Relationships**: 三列对照，两次数值并列，差异一眼可判
@@ -442,7 +452,7 @@
 - **Core message**: 扫描改全量重算，结果与执行次数无关
 - **Content**: 125,720 / 1,120 / 349 / 65.2 / 5-5；镜像内 class 可校验
 
-#### Slide 35 - 交付物
+#### Slide 36 - 交付物
 
 - **Audience move**: 想知道交付了什么 → 四类清单
 - **Relationships**: 四象限并列，各自独立成组
@@ -453,7 +463,7 @@
 
 ### Part 8: 结论
 
-#### Slide 36 - 结论与分工
+#### Slide 37 - 结论与分工
 
 - **Audience move**: 收束 → 记住三点达成、三点局限与分工
 - **Relationships**: 左右两栏对照，中线分隔，一侧为结果，另一侧为解释或动作

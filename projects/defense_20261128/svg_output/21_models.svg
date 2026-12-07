@@ -2,10 +2,10 @@
 <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
 <g id="head" data-pptx-bounds="72 44 1136 36">
 <text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三 · 关键实现</text>
-<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">7 / 11</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">8 / 12</text>
 </g>
 <g id="title" data-pptx-bounds="72 96 1136 76">
-<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">五种方案对比，一种上线</text>
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">方面识别：五种方案，一种上线</text>
 <rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
 </g>
 <g id="body" data-pptx-bounds="72 190 1136 466">
@@ -14,6 +14,6 @@
 </g>
 <g id="foot" data-pptx-bounds="72 676 1136 30">
 <text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：docs/测试报告.md「五种方案对比」；scripts/train_aspect_llm.py</text>
-<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">20</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">21</text>
 </g>
 </svg>

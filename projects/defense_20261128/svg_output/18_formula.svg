@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" data-pptx-page-role="content" font-family="Times New Roman, SimSun, 宋体, serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="head" data-pptx-bounds="72 44 1136 36">
+<text x="72" y="68" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif" letter-spacing="1">三 · 关键实现</text>
+<text x="1208" y="68" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">5 / 12</text>
+</g>
+<g id="title" data-pptx-bounds="72 96 1136 76">
+<text x="72" y="134" font-size="40" fill="#1F2328" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">四个步骤，得到一个 0—100 的分数</text>
+<rect x="72" y="150" width="48" height="3" fill="#0C8778"/>
+</g>
+<g id="body" data-pptx-bounds="72 190 1136 466">
+<text x="72" y="244" font-size="22" fill="#0C8778" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">① 维度得分</text><text x="268" y="244" font-size="26" fill="#1F2328" text-anchor="start" font-family="Cambria, Times New Roman, serif">s = Σ c_i·(1−p_i)·v_i ÷ Σ c_i·(1−p_i)</text><text x="268" y="272" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">v_i 为该评论在此维度的强度：窗口分与整句分按 0.65 / 0.35 融合后取 tanh 定幅、极性定号<tspan x="268" dy="26">同维度命中多个特性取均值；c_i = e^(−λΔt) 半衰期 90 天；p_i 为该评论刷评概率</tspan></text><line x1="72" y1="320" x2="1208" y2="320" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="340" font-size="22" fill="#0C8778" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">② 映射到 0—1</text><text x="268" y="340" font-size="26" fill="#1F2328" text-anchor="start" font-family="Cambria, Times New Roman, serif">S = (s + 1) ÷ 2</text><text x="268" y="368" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">把 −1…+1 的情感均值压入可比区间</text><line x1="72" y1="386" x2="1208" y2="386" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="436" font-size="22" fill="#0C8778" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">③ 贝叶斯收缩</text><text x="268" y="436" font-size="26" fill="#1F2328" text-anchor="start" font-family="Cambria, Times New Roman, serif">S′ = (n·S + m·p) ÷ (n + m)</text><text x="268" y="464" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">m 随样本量自适应：n 小则依先验，n 大则信数据</text><line x1="72" y1="482" x2="1208" y2="482" stroke="#E3E8E6" stroke-width="1"/><text x="72" y="532" font-size="22" fill="#0C8778" text-anchor="start" font-family="SimHei, Arial, sans-serif" font-weight="700">④ 加权合成</text><text x="268" y="532" font-size="26" fill="#1F2328" text-anchor="start" font-family="Cambria, Times New Roman, serif">QI = 100 × Σ w_k · S′_k</text><text x="268" y="560" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">六维权重 0.28 / 0.12 / 0.15 / 0.13 / 0.17 / 0.15</text><line x1="72" y1="578" x2="1208" y2="578" stroke="#E3E8E6" stroke-width="1"/><rect x="72" y="596" width="1136" height="52" fill="#F5F7F6"/><text x="96" y="629" font-size="22" fill="#1F2328" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">附录 A 给出可手算的算例：同一组输入，手算与系统结果均为 68.5。</text>
+</g>
+<g id="foot" data-pptx-bounds="72 676 1136 30">
+<text x="72" y="694" font-size="16" fill="#5A6672" text-anchor="start" font-family="Times New Roman, SimSun, 宋体, serif">来源：说明书 5.5 与附录 A；algo/core/qi.py</text>
+<text x="1208" y="694" font-size="16" fill="#5A6672" text-anchor="end" font-family="Times New Roman, SimSun, 宋体, serif">18</text>
+</g>
+</svg>

@@ -47,10 +47,10 @@
 - inventory: none
 
 ## images
-- p25: images/mining-crop.png | source=user | crop=adaptive
-- p26: images/profile-crop.png | source=user | crop=adaptive
-- p27: images/alerts-crop.png | source=user | crop=adaptive
-- p28: images/dashboard-live-crop.png | source=user | crop=adaptive
+- p26: images/mining-crop.png | source=user | crop=adaptive
+- p27: images/profile-crop.png | source=user | crop=adaptive
+- p28: images/alerts-crop.png | source=user | crop=adaptive
+- p29: images/dashboard-live-crop.png | source=user | crop=adaptive
 
 ## page_rhythm
 - P01: anchor
@@ -70,25 +70,26 @@
 - P15: dense
 - P16: breathing
 - P17: dense
-- P18: anchor
-- P19: dense
+- P18: dense
+- P19: anchor
 - P20: dense
 - P21: dense
 - P22: dense
-- P23: breathing
-- P24: dense
+- P23: dense
+- P24: breathing
 - P25: dense
 - P26: dense
 - P27: dense
 - P28: dense
 - P29: dense
-- P30: breathing
-- P31: dense
+- P30: dense
+- P31: breathing
 - P32: dense
 - P33: dense
 - P34: dense
-- P35: breathing
-- P36: anchor
+- P35: dense
+- P36: breathing
+- P37: anchor
 
 ## pptx_structure
 - mode: flat

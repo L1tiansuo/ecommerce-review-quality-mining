@@ -144,7 +144,7 @@ cd web && npm install && npm run dev          # http://localhost:5173，代理 /
 | 情感训练 | `online_shopping_10_cats` | 62 774 条，10 品类，`cat / label(0,1) / review` | 同仓库 → `datasets/online_shopping_10_cats`（zip 直下） |
 | 跨域测试 | `ChnSentiCorp` | 7 000 余条酒店评论，`label / text` | 同仓库 / HuggingFace `seamew/ChnSentiCorp` |
 
-> **关键判断**：`yf_amazon` 的四列与本系统的输入契约完全对齐，所以它当主数据集，**不需要再合成 product_id、rating、review_time**。10_cats 与 ChnSentiCorp 只有文本+标签，只用于训练和评测情感模型，不进主链路。
+> **关键判断**：`yf_amazon` 的四列与本系统的输入契约完全对齐，所以它当主数据集，**不需要再合成 product_id、rating、review_time**。10_cats 只用于**训练**情感模型，ChnSentiCorp 只做**跨域评测**，两者都不进主链路。
 >
 > 唯一必须做的加工是**时间归一化**（原始评论集中在 2002–2014，且越靠近抓取日越密）：按月加权重排到最近 13 个月，只改绝对时间，不改变同月内的先后顺序。
 
