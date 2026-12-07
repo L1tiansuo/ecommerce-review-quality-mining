@@ -196,7 +196,11 @@ def main():
     dump("宽松档疑似旧值（可能属历史表格，仅提醒）", lenient_problems)
 
     integral = integrity()
-    if integral:
+    db_down = bool(facts.get("_db_error"))
+    if db_down:
+        print("\n数据完整性：跳过（数据库不可用，先 docker compose up -d）")
+        integral = []
+    elif integral:
         print("\n数据完整性（%d 处）" % len(integral))
         for p in integral:
             print("  " + p)
