@@ -4,12 +4,15 @@
 
 ## 先运行
 
-推荐Docker方式（安装Docker Desktop并启动后，在项目根目录执行）：
-
 ```powershell
+git clone git@github.com:L1tiansuo/ecommerce-review-quality-mining.git
+cd ecommerce-review-quality-mining
+python scripts/prepare_seed.py      # 从 data/seed.zip 解出演示数据（11 MB → 69 MB）
 Copy-Item .env.example .env
-docker compose up --build -d
+docker compose up -d
 ```
+
+`data/seed/` 不入库（69 MB 明细），仓库只放 `data/seed.zip`；不跑 `prepare_seed.py` 直接 `up`，会因 `./data/seed/category_dim_avg.sql` 不存在而挂载失败。要从源码重建镜像，把 `up -d` 换成 `up --build -d`（约 10 分钟，见下节镜像准备）。
 
 浏览器打开 **http://localhost:8080**。首次镜像构建需要联网；首次空库会自动建表并导入125,720条评论、1,120件商品及13个月的预计算结果，需要等待后台初始化。可用`docker compose logs -f backend`查看状态。后续启动使用数据库卷，不重复导入。
 
@@ -25,7 +28,7 @@ docker compose up --build -d
 2. **Maven 走阿里云**：`backend/docker/settings.xml` 把 central 镜像到 `https://maven.aliyun.com/repository/public`，`backend/Dockerfile` 里 `COPY docker/settings.xml /root/.m2/settings.xml`。直连 Maven Central 时单文件 3–20 KB/s，换镜像后 100–200 KB/s，构建从「一小时也算不完」降到 97 秒。
 3. **pip 走阿里云**：`algo/Dockerfile` 的 `pip install` 加 `--index-url https://mirrors.aliyun.com/pypi/simple`。直连 PyPI 约 26–46 KB/s，换镜像后 225 KB/s，依赖安装 396 秒。
 
-四容器启动后 `docker compose ps` 应全部 healthy/running，MySQL 版实测：1,120 商品、125,720 评论、平均 QI 56.94、预警 1,118 条，与 H2 版一致；接口 p50 为 dashboard 398 ms、商品列表 17 ms、画像 29 ms、预警列表 14 ms。
+四容器启动后 `docker compose ps` 应全部 healthy/running，MySQL 版实测：1,120 商品、125,720 评论、平均质量指数 65.8、预警 349 条（红 130 / 橙 165 / 黄 54），五个剧本商品全部红色命中；接口 P95 为 dashboard 8.6 ms、画像 21.9 ms、预警列表 7.3 ms。
 
 | 账号 | 角色 | 初始口令 |
 |---|---|---|
@@ -75,12 +78,13 @@ product_id,content_raw,rating,review_time,source_type
 | db | 数据库表结构 |
 | scripts | 数据准备、预计算、训练、评测、导入、压测、端到端验证 |
 | tests | 指数算例、算法与接口自动化测试 |
-| data/seed | 脱敏评论子集、商品、场景清单、分析结果、指数 |
+| data/seed | 脱敏评论子集、商品、场景清单、分析结果、指数（`python scripts/prepare_seed.py` 解出） |
+| srs | 软件需求规格说明书：docx/pdf 两版 + 正文源 + 插图 + 重建脚本 |
 | data/eval | 留出测试集及待人工标注样本 |
 | docs | 设计、冲突取舍、实测结果、界面预览、原始需求副本 |
 | release | 已编译后端jar，便于无Maven环境启动 |
 
-原始840MB数据集不重复打包。重新处理自己的原始数据：
+原始 840 MB 数据集与 BERT 权重（392 MB，`scripts/train_aspect_bert.py` 按需下载）不随仓库分发。重新处理自己的原始数据：
 
 ```powershell
 pip install -r requirements-dev.txt
