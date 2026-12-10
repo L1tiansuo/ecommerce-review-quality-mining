@@ -349,7 +349,7 @@ def p01():
     parts.append(P(LEFT, 268, ["电商商品评论数据挖掘与", "产品质量管理系统"], 40, INK, 54, bold=True, family=HEI))
     parts.append(T(LEFT, 392, "将非结构化评论转化为可比较、可追溯的质量度量", 28, BRAND))
     parts.append(L(LEFT, 440, 700, 440, DIV))
-    parts.append(P(LEFT, 486, ["汇报人：甲　乙　丙　丁", "指导教师：陈纪龙"], 22, INK, 38))
+    parts.append(P(LEFT, 486, ["汇报人：陈俊羽　田一涵　庞浩谦　董理", "指导教师：陈纪龙"], 22, INK, 38))
     parts.append(T(LEFT, 566, "2026 年 11 月", 22, GRAY))
     parts += ['</g>',
               '<g id="figure" data-pptx-bounds="830 190 378 300">',
@@ -982,10 +982,10 @@ def p31():
         b.append(L(x + 194, 298, x + 222, 298, DIV, 1.5))
         b.append(TRI(x + 228, 298, "right", 5, GRAY))
     b.append(T(LEFT, 404, "Kappa 0.757", 56, BRAND, family=SERIF))
-    b.append(para(396, 396, "首轮 0.698 未达 0.7 门槛，定位为“甲粒度偏粗”，重标后达标", 756, 22, 34, INK, 430))
+    b.append(para(396, 396, "首轮 0.698 未达 0.7 门槛，定位为标注粒度偏粗，重标后达标", 756, 22, 34, INK, 430))
     b.append(para(LEFT, 452, "300 条评论、410 个方面，其中 33 行双标，极性一致率 96.1%。", 1060, 22, 34, INK, 480))
     b.append(para(LEFT, 486, "分歧最大处在“中”的判定：客观陈述（如“全书 320 页”）是否应计入中性评价。", 1060, 22, 34, INK, 516))
-    b.append(para(LEFT, 520, "规范 v2 给出五条规则与 10 个示例，示例全部取自甲未标注的 176—300 段。", 1060, 22, 34, INK, 550))
+    b.append(para(LEFT, 520, "规范 v2 给出五条规则与 10 个示例，示例全部取自尚未标注的 176—300 段。", 1060, 22, 34, INK, 550))
     b.append(band(590, "标注质量本身须可被检验，否则指标没有意义。"))
     return page(31, "双人标注一致性：Kappa 0.757", "".join(b),
                 "来源：data/eval/annotation_quality.json；data/eval/标注规范v2.md")
@@ -1094,10 +1094,10 @@ def p37():
         b.append(T(LEFT, 526 + i * 36, "· " + t, 22, INK))
     b.append(L(640, 262, 640, 600, DIV))
     b.append(T(688, 280, "分工", 22, GRAY, bold=True, family=HEI))
-    for i, t in enumerate(["甲　数据管道、指数与预警引擎、说明书",
-                           "乙　方面识别、300 条金标、刷评规则",
-                           "丙　情感模型、画像与检索接口",
-                           "丁　前端三页、Docker 编排、性能优化"]):
+    for i, t in enumerate(["陈俊羽　数据管道、指数与预警引擎、说明书",
+                           "田一涵　方面识别、300 条金标、刷评规则",
+                           "庞浩谦　情感模型、画像与检索接口",
+                           "董理　前端三页、Docker 编排、性能优化"]):
         b.append(T(688, 326 + i * 34, t, 22, INK))
     b.append(T(688, 512, "谢谢，请评委提问。", 28, BRAND))
     return page(37, "证明了度量可行，也如实列出三处局限", "".join(b),
