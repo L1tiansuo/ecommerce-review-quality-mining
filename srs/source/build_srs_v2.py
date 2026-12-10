@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""8 周精简版（V2.0）装配脚本：复用 build_srs 的排版助手，只替换正文。"""
+"""8 周精简版（V2.1）装配脚本：复用 build_srs 的排版助手，只替换正文。
+
+版式按《软件工程》大作业说明书模板：封面 → 摘要 → 修订记录 → 目录 → 正文 → 参考文献 → 附录。
+"""
 import os
 
 from docx import Document
@@ -16,16 +19,17 @@ def build():
     B.CHAPTER_BREAK = False
     B.setup_styles(doc)
     B.setup_toc_styles(doc)
-    h1pf = doc.styles["Heading 1"].paragraph_format
-    h1pf.space_before = B.Pt(26)
-    h1pf.space_after = B.Pt(14)
 
     s0 = doc.sections[0]
     B.setup_section(s0, header_text=None, page_field=False)
     B.cover(doc)
 
     s1 = doc.add_section(WD_SECTION.NEW_PAGE)
-    B.setup_section(s1, header_text=B.HDR, page_field=True, fmt="lowerRoman", start=1)
+    B.setup_section(s1, header_text=B.HDR, page_field=True, fmt="upperRoman", start=1)
+    B.abstract_page(doc)
+    doc.add_page_break()
+    B.revision_page(doc)
+    doc.add_page_break()
     B.toc_page(doc)
 
     s2 = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -35,11 +39,11 @@ def build():
         B.render_blocks(doc, mod.BLOCKS, state)
 
     cp = doc.core_properties
-    cp.title = "电商商品评论数据挖掘与产品质量管理系统 软件需求分析规格说明书"
-    cp.subject = "软件工程课程设计"
+    cp.title = "电商商品评论数据挖掘与产品质量管理系统 软件需求规格说明书"
+    cp.subject = "《软件工程》大作业说明书"
     cp.author = "项目组"
-    cp.comments = "需求规格说明书 V2.0（8 周精简版）"
-    cp.version = "V2.0"
+    cp.comments = "需求规格说明书 V2.1（按大作业说明书模板排版）"
+    cp.version = "V2.1"
 
     doc.save(B.OUT)
     return B.OUT, state["h1"]

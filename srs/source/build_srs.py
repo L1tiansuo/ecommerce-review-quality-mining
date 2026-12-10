@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成《软件需求分析规格说明书》Word 文档。"""
+"""生成《软件需求规格说明书》Word 文档。"""
 import os
 import copy
 from docx import Document
@@ -21,7 +21,7 @@ BLACK = RGBColor(0, 0, 0)
 GRAY = RGBColor(0x40, 0x40, 0x40)
 NAVY = RGBColor(0x1F, 0x38, 0x64)
 
-TEXT_W = 15.4  # 版心宽度 cm
+TEXT_W = 16.5  # 版心宽度 cm（A4 21 − 左右边距 2×2 − 装订线 0.5）
 CHAPTER_BREAK = True  # 每章另起一页；精简版可置 False 以压缩页数
 CENTER = WD_ALIGN_PARAGRAPH.CENTER
 LEFT = WD_ALIGN_PARAGRAPH.LEFT
@@ -58,7 +58,7 @@ def add_rich(p, text, size=12, cn="宋体", color=None, base_bold=False):
 
 
 def para(doc, text="", align=JUST, indent=True, size=12, cn="宋体",
-         space_before=0, space_after=0, line=1.35, bold=False, color=None):
+         space_before=0, space_after=0, line=1.25, bold=False, color=None):
     p = doc.add_paragraph()
     pf = p.paragraph_format
     p.alignment = align
@@ -112,16 +112,17 @@ def bullet(doc, text, size=12):
     return p
 
 
-def caption(doc, text, before=3, after=9):
+def caption(doc, text, before=6, after=12):
+    """图题（图下）/ 表题（表上）：宋体五号居中，单倍行距。"""
     p = doc.add_paragraph()
     p.alignment = CENTER
     pf = p.paragraph_format
     pf.space_before = Pt(before)
     pf.space_after = Pt(after)
     pf.first_line_indent = Cm(0)
-    pf.line_spacing = Pt(16)
+    pf.line_spacing = 1.0
     r = p.add_run(text)
-    set_font(r, cn="黑体", en="Arial", size=10.5, bold=False, color=BLACK)
+    set_font(r, cn="宋体", en="Times New Roman", size=10.5, bold=False, color=BLACK)
     return p
 
 
@@ -134,7 +135,7 @@ def figure(doc, fname, cap, width_cm=15.2):
     pf.first_line_indent = Cm(0)
     pf.line_spacing = 1.0
     p.add_run().add_picture(os.path.join(FIG, fname), width=Cm(width_cm))
-    caption(doc, cap, before=4, after=8)
+    caption(doc, cap, before=6, after=12)
 
 
 def shade(cell, hexcolor):
@@ -169,7 +170,7 @@ def cell_text(cell, text, bold=False, size=10.5, align=LEFT, cn="宋体"):
 
 def table(doc, cap, headers, rows, widths, size=9.5, center_cols=(), header_fill="D8E4F3"):
     if cap:
-        cp = caption(doc, cap, before=8, after=3)
+        cp = caption(doc, cap, before=6, after=6)
         cp.paragraph_format.keep_with_next = True
     t = doc.add_table(rows=1, cols=len(headers))
     t.style = "Table Grid"
@@ -215,7 +216,7 @@ def table(doc, cap, headers, rows, widths, size=9.5, center_cols=(), header_fill
     return t
 
 
-def add_field(par, instr, placeholder=""):
+def add_field(par, instr, placeholder="", cn="宋体", bold=False, en="Times New Roman"):
     r1 = par.add_run()
     f1 = OxmlElement("w:fldChar")
     f1.set(qn("w:fldCharType"), "begin")
@@ -238,7 +239,7 @@ def add_field(par, instr, placeholder=""):
     f3.set(qn("w:fldCharType"), "end")
     r5._r.append(f3)
     for r in (r1, r2, r3, r4, r5):
-        set_font(r, size=10.5)
+        set_font(r, cn=cn, en=en, size=10.5, bold=bold)
 
 
 def set_pg_num(section, fmt=None, start=None):
@@ -255,30 +256,39 @@ def set_pg_num(section, fmt=None, start=None):
 
 
 def setup_section(sec, header_text=None, page_field=True, fmt="decimal", start=1):
+    """页面按说明书模板：上下 2.5cm、左右 2cm、装订线 0.5cm；页码五号黑体加粗居中。"""
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(2.54)
-    sec.bottom_margin = Cm(2.54)
-    sec.left_margin = Cm(2.8)
-    sec.right_margin = Cm(2.6)
+    sec.top_margin = Cm(2.5)
+    sec.bottom_margin = Cm(2.5)
+    sec.left_margin = Cm(2.0)
+    sec.right_margin = Cm(2.0)
     sec.header_distance = Cm(1.5)
-    sec.footer_distance = Cm(1.6)
+    sec.footer_distance = Cm(1.5)
+    pgmar = sec._sectPr.find(qn("w:pgMar"))
+    if pgmar is not None:
+        pgmar.set(qn("w:gutter"), str(int(Cm(0.5).twips)))
     set_pg_num(sec, fmt=fmt, start=start)
 
+    # 页眉按模板：宋体五号居中，段下一条 0.75 磅黑色单横线；封面节留空
     sec.header.is_linked_to_previous = False
     hp = sec.header.paragraphs[0]
-    hp.alignment = RIGHT
-    hp.paragraph_format.space_after = Pt(2)
+    hp.alignment = CENTER
+    hpf = hp.paragraph_format
+    hpf.space_before = Pt(0)
+    hpf.space_after = Pt(0)
+    hpf.first_line_indent = Cm(0)
+    hpf.line_spacing = 1.0
     if header_text:
         r = hp.add_run(header_text)
-        set_font(r, cn="宋体", size=9, color=RGBColor(0x59, 0x59, 0x59))
+        set_font(r, cn="宋体", en="宋体", size=10.5, bold=False, color=BLACK)
         pPr = hp._p.get_or_add_pPr()
         pBdr = OxmlElement("w:pBdr")
         bottom = OxmlElement("w:bottom")
         bottom.set(qn("w:val"), "single")
         bottom.set(qn("w:sz"), "6")
         bottom.set(qn("w:space"), "1")
-        bottom.set(qn("w:color"), "A6A6A6")
+        bottom.set(qn("w:color"), "000000")
         pBdr.append(bottom)
         pPr.append(pBdr)
 
@@ -287,7 +297,7 @@ def setup_section(sec, header_text=None, page_field=True, fmt="decimal", start=1
     fp.alignment = CENTER
     fp.paragraph_format.space_before = Pt(2)
     if page_field:
-        add_field(fp, " PAGE ", "1")
+        add_field(fp, " PAGE ", "1", cn="黑体", bold=True, en="黑体")
 
 
 def setup_styles(doc):
@@ -296,13 +306,15 @@ def setup_styles(doc):
     st.font.size = Pt(12)
     st.element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
     pf = st.paragraph_format
-    pf.line_spacing = 1.4
+    pf.line_spacing = 1.25
     pf.space_before = Pt(0)
     pf.space_after = Pt(0)
     pf.first_line_indent = Cm(0.85)
 
-    conf = {1: (18, 12, True), 2: (14, 8, False), 3: (8, 4, False)}
-    for lvl, (before, after, pb) in conf.items():
+    # 模板：一级 黑体三号(16) 居中 段前 24 / 段后 18；二级 黑体四号(14) 段前 24 / 段后 6；
+    #       三级 黑体小四(12) 段前 12 / 段后 6；三者均单倍行距。
+    conf = {1: (24, 18), 2: (24, 6), 3: (12, 6)}
+    for lvl, (before, after) in conf.items():
         s = doc.styles["Heading %d" % lvl]
         s.font.name = "Arial"
         s.font.size = Pt({1: 16, 2: 14, 3: 12}[lvl])
@@ -312,7 +324,7 @@ def setup_styles(doc):
         p = s.paragraph_format
         p.space_before = Pt(before)
         p.space_after = Pt(after)
-        p.line_spacing = 1.25
+        p.line_spacing = 1.0
         p.keep_with_next = True
         p.first_line_indent = Cm(0)
         if lvl == 1:
@@ -322,7 +334,8 @@ def setup_styles(doc):
 
 
 # ------------------------------------------------------------------ 文档装配
-HDR = "电商商品评论数据挖掘与产品质量管理系统　软件需求分析规格说明书"
+# 页眉文字：模板占位为「大作业（题目）」，正文与前置部分填题目，封面留空
+HDR = "电商商品评论数据挖掘与产品质量管理系统"
 
 
 def cline(doc, text, size=12, cn="黑体", before=0, after=0, color=BLACK, bold=False):
@@ -350,29 +363,65 @@ def no_borders(t):
 
 
 def cover(doc):
-    cline(doc, "软件工程课程设计", 18, "黑体", before=54, after=40)
-    cline(doc, "电商商品评论数据挖掘与", 26, "黑体", before=0, after=8)
-    cline(doc, "产品质量管理系统", 26, "黑体", before=0, after=30)
-    cline(doc, "软件需求分析规格说明书", 21, "黑体", before=0, after=10)
-    cline(doc, "Software Requirements Specification", 11, "Times New Roman",
-          before=0, after=62, color=GRAY)
+    """封面按《软件工程》大作业说明书模板：校徽 + 说明书名 + 题目 + 五项信息 + 时间。"""
+    p = doc.add_paragraph()
+    p.alignment = CENTER
+    p.paragraph_format.space_before = Pt(72)
+    p.paragraph_format.space_after = Pt(28)
+    p.paragraph_format.first_line_indent = Cm(0)
+    p.add_run().add_picture(os.path.join(FIG, "tpl_logo.png"), width=Cm(13.4))
 
-    info = [("学　　院", "____________"), ("专　　业", "____________"),
-            ("班　　级", "____________"), ("学　　号", "____________"),
-            ("姓　　名", "____________"), ("指导教师", "陈纪龙")]
+    cline(doc, "《软件工程》大作业说明书", 26, "黑体", before=0, after=40, bold=True)
+    cline(doc, "电商商品评论数据挖掘", 20, "黑体", before=0, after=6, bold=True)
+    cline(doc, "与产品质量管理系统", 20, "黑体", before=0, after=16, bold=True)
+    cline(doc, "软件需求规格说明书", 15, "宋体", before=0, after=48)
+
+    info = [("姓　　名", "____________"), ("学　　号", "____________"),
+            ("教　　师", "陈纪龙"), ("学　　院", "____________"),
+            ("班　　级", "____________"), ("时　　间", "2026 年 12 月")]
     t = doc.add_table(rows=len(info), cols=2)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False
     no_borders(t)
     for i, (k, v) in enumerate(info):
         c0, c1 = t.rows[i].cells
-        c0.width = Cm(3.6)
-        c1.width = Cm(5.8)
-        cell_text(c0, k, size=12, align=RIGHT)
+        c0.width = Cm(3.4)
+        c1.width = Cm(6.0)
+        cell_text(c0, k + "：", size=12, align=RIGHT)
         cell_text(c1, v, size=12, align=CENTER)
         for c in (c0, c1):
-            c.paragraphs[0].paragraph_format.line_spacing = Pt(26)
-    cline(doc, "2026 年 10 月", 14, "宋体", before=56, after=0)
+            c.paragraphs[0].paragraph_format.line_spacing = Pt(28)
+
+
+ABSTRACT = [
+    "电商平台的商品评论规模已远超人工处理能力，质量部门的人工抽检覆盖率通常不足百分之一，"
+    "星级评分粒度粗且容易被刷单操纵，评论所反映的问题又缺少从发现到整改的结构化闭环。"
+    "本文以“把非结构化评论转化为可比较、可追溯的质量度量”为主线，设计并实现电商商品评论数据挖掘"
+    "与产品质量管理系统，覆盖数据接入与治理、评论挖掘、质量指数、预警处置与可视化报表五个模块。",
+
+    "系统采用前后端分离加独立算法服务的三段式架构。挖掘层以方面级情感分析把评论拆解到商品质量、"
+    "外观设计、物流配送、客服服务、性价比、包装完好六个维度，方面识别采用“特性词表并逻辑回归”的"
+    "混合方案，情感分类采用字符 n-gram 特征与线性核支持向量机。指数层在维度得分上叠加时间衰减、"
+    "刷评折扣与基于品类先验的收缩估计，合成 0—100 的质量指数：样本稀疏时由先验兜底，证据充足时"
+    "先验自动退让，使小样本商品不因证据少而剧烈跳动。预警层以综合指数、单维得分、七日差评率环比、"
+    "近七日疑似刷评占比与相邻期维度跌幅五条规则分级，同一商品的多条命中合并为一条并取最高级，"
+    "七日内只升级、不重复。",
+
+    "系统在 1,120 个商品、125,720 条评论的数据集上完成端到端验证：方面识别特性级精确率 0.721、"
+    "召回率 0.720，情感分类二分类宏平均 F1 为 0.943，全量扫描生成预警 349 条，重复执行结果一致。"
+    "实践表明，在缺乏大规模标注数据的课程周期内，以可解释规则与弱监督方法为主的方案能够给出"
+    "可复算的质量度量，并为后续的算法增强留出接口。",
+]
+
+KEYWORDS = "方面级情感分析，质量指数，收缩估计，弱监督标注，分级预警"
+
+
+def abstract_page(doc):
+    """摘要页：中文摘要（黑体小二号加粗，同模板）+ 三段正文（小四、行距 20 磅）+ 关键词；题目由页眉承担。"""
+    cline(doc, "中文摘要", 18, "黑体", before=6, after=18, bold=True)
+    for seg in ABSTRACT:
+        para(doc, seg, line=20, indent=True)
+    para(doc, "**关键词**：" + KEYWORDS, line=20, indent=True)
 
 
 def revision_page(doc):
@@ -420,6 +469,15 @@ def render_blocks(doc, blocks, state):
                 doc.add_page_break()
             state["h1"] += 1
             heading(doc, b[1], 1)
+        elif kind == "h1o":
+            # 不编号的一级标题（参考文献、附录）：黑体小二号加粗居中，段前 24 段后 18，另起一页
+            if state["h1"]:
+                doc.add_page_break()
+            p = heading(doc, b[1], 1)
+            for r in p.runs:
+                set_font(r, cn="黑体", en="Arial", size=18, bold=True, color=BLACK)
+            p.paragraph_format.space_before = Pt(24)
+            p.paragraph_format.space_after = Pt(18)
         elif kind == "h2":
             heading(doc, b[1], 2)
         elif kind == "h3":
@@ -441,12 +499,13 @@ def render_blocks(doc, blocks, state):
             set_font(sp.add_run(""), size=4)
         elif kind == "ref":
             for line in b[1]:
-                p = para(doc, line, indent=False, size=10.5)
+                p = para(doc, line, indent=False, size=12, align=LEFT)
                 pf = p.paragraph_format
                 pf.left_indent = Cm(0.85)
                 pf.first_line_indent = Cm(-0.85)
-                pf.line_spacing = 1.25
-                pf.space_after = Pt(2)
+                pf.line_spacing = Pt(16)
+                pf.space_before = Pt(0)
+                pf.space_after = Pt(0)
         elif kind == "eq":
             p = doc.add_paragraph()
             p.alignment = CENTER
@@ -482,7 +541,7 @@ def build():
         render_blocks(doc, mod.BLOCKS, state)
 
     cp = doc.core_properties
-    cp.title = "电商商品评论数据挖掘与产品质量管理系统 软件需求分析规格说明书"
+    cp.title = "电商商品评论数据挖掘与产品质量管理系统 软件需求规格说明书"
     cp.subject = "软件工程课程设计"
     cp.author = "项目组"
     cp.comments = "需求规格说明书 V1.0"
