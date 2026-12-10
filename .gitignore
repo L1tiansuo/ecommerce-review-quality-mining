@@ -45,3 +45,6 @@ projects/*/validation/
 projects/*/.preview/
 projects/*/sources/*.md.bak
 ~$*
+
+# ppt-master 临时发布目录
+projects/*/.svg_final.publish-*/
