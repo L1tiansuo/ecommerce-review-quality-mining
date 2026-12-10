@@ -5,6 +5,9 @@
 *.py[cod]
 .pytest_cache/
 
+# 下载的模型权重（392 MB，不入库；scripts/train_aspect_bert.py 会按需重新下载）
+.cache/
+
 # Java / Node
 **/target/
 **/node_modules/
@@ -12,13 +15,18 @@ web/dist/
 
 # 生成物与本地运行态
 .build/
-data/seed/
-db/
 runtime/
 **/runtime/
 data/raw/
 release/*.jar
 release/*.jar.bak
+
+# 演示数据集：整目录不入库，但保留 compose 初始化所需的建表脚本；
+# 其余文件由 data/seed.zip 解出（python scripts/prepare_seed.py）
+data/seed/*
+!data/seed/category_dim_avg.sql
+db/*
+!db/schema.sql
 
 # 构建与编排日志
 *.log
@@ -26,10 +34,14 @@ release/*.jar.bak
 # 本地配置
 .env
 
+# 打包产物：只提交 data/seed.zip，其余（镜像 tar 等）不进仓库
 dist/
 
+# ppt-master 工程：只保留源（design_spec/spec_lock/svg_output/exports 最新一份）
 projects/*/exports/.pptx-build-*/
-~$*
-
-# PPT 预渲染图
+projects/*/backup/
+projects/*/svg_final/
+projects/*/validation/
 projects/*/.preview/
+projects/*/sources/*.md.bak
+~$*
