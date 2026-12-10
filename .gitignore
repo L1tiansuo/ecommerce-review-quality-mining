@@ -30,3 +30,6 @@ dist/
 
 projects/*/exports/.pptx-build-*/
 ~$*
+
+# PPT 预渲染图
+projects/*/.preview/
