@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(os.path.dirname(HERE), "figures")
 DOCS = os.path.dirname(HERE)
 OUT = os.path.join(
-    DOCS, "电商商品评论数据挖掘与产品质量管理系统-软件需求规格说明书.docx"
+    DOCS, "电商商品评论数据挖掘与产品质量管理系统-软件需求规格说明书（旧版）.docx"
 )
 
 BLACK = RGBColor(0, 0, 0)

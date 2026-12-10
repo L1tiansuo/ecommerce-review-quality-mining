@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LOGO = os.path.join(ROOT, "图片1.png")
 OUT = os.path.join(
-    ROOT, "电商商品评论数据挖掘与产品质量管理系统-软件需求规格说明书-模板编号版.docx"
+    ROOT, "电商商品评论数据挖掘与产品质量管理系统-软件需求规格说明书（最新版）.docx"
 )
 
 CN = "一二三四五六七八九十"
