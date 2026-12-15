@@ -48,3 +48,6 @@ projects/*/sources/*.md.bak
 
 # ppt-master 临时发布目录
 projects/*/.svg_final.publish-*/
+
+# SRS 排版目检截图
+srs/tools/pages/
